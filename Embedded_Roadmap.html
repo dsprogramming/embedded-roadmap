@@ -1,9 +1,13 @@
-<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ROADMAP: C/C++ Embedded для iOS-розробника</title><style>
+<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Навчальний довідник C/C++ embedded для iOS-розробника: пам'ять, залізо, інтерфейси, електроніка й пошук несправностей."><title>Embedded Roadmap — C/C++ embedded для iOS-розробника</title><style>
 :root{color-scheme:light}*{box-sizing:border-box}body{margin:0;font:17px/1.6 -apple-system,"Inter","Segoe UI",sans-serif;color:#1f2937;background:#fff}
 nav{position:fixed;top:0;left:0;bottom:0;width:270px;overflow:auto;padding:24px 16px;background:#f8fafc;border-right:1px solid #e5e7eb}nav a{display:block;padding:7px 10px;border-radius:6px;color:#1f2937;text-decoration:none;font-size:15px;line-height:1.35}nav a:hover{background:#dbeafe}
 main{margin-left:270px;padding:24px 40px 80px}section{max-width:860px;margin:0 auto 72px;scroll-margin-top:16px}h1{font-size:32px;line-height:1.2;margin:40px 0 16px}h2{font-size:24px;margin:44px 0 12px;line-height:1.25}h3{font-size:19px;margin:30px 0 8px}
 img{max-width:100%;border:1px solid #e5e7eb;border-radius:10px;display:block;margin:20px 0}pre{background:#f6f8fa;padding:14px 16px;border-radius:8px;overflow-x:auto;line-height:1.45;font-size:14px}code{font-family:ui-monospace,Menlo,"DejaVu Sans Mono",monospace;font-size:.88em}pre code{font-size:14px}p code,li code,td code{background:#f1f3f5;padding:2px 5px;border-radius:4px}
 table{border-collapse:collapse;display:block;overflow-x:auto;margin:16px 0;font-size:15.5px;line-height:1.45}th,td{border:1px solid #dfe3e8;padding:8px 11px;text-align:left;vertical-align:top}th{background:#f6f8fa}blockquote{margin:16px 0;padding:10px 18px;border-left:4px solid #2563eb;background:#eff6ff}blockquote p{margin:4px 0}a{color:#2563eb}hr{border:0;border-top:1px solid #e5e7eb;margin:32px 0}ul.task-list{list-style:none;padding-left:6px}
+
+div[align="center"] img{display:inline-block;border:0;border-radius:0;margin:4px 2px;vertical-align:middle}
+blockquote.callout{border-left-color:#2da44e;background:#f0fdf4;border-radius:0 8px 8px 0}
+blockquote.callout p{margin:0}
 @media(max-width:900px){nav{position:static;width:auto;border-right:0;border-bottom:1px solid #e5e7eb}main{margin:0;padding:12px 16px 60px}h1{font-size:27px}}@media print{nav{display:none}main{margin:0}}
 code span.al { color: #ef2929; } /* Alert */
     code span.an { color: #8f5902; font-weight: bold; font-style: italic; } /* Annotation */
@@ -33,116 +37,265 @@ code span.al { color: #ef2929; } /* Alert */
     code span.va { color: #000000; } /* Variable */
     code span.vs { color: #4e9a06; } /* VerbatimString */
     code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } /* Warning */
-  </style></head><body><nav><a href="#README">Зміст</a><a href="#01-memory-pointers">1. Пам'ять і вказівники ⭐</a><a href="#02-bits-registers">2. Біти, числа, регістри ⭐</a><a href="#03-microcontroller">3. Мікроконтролер зсередини ⭐</a><a href="#04-practice-esp32">4. Практика: ESP32 у браузері</a><a href="#05-interfaces">5. Інтерфейси та протоколи ⭐</a><a href="#06-electronics">6. Електроніка, схеми, datasheet</a><a href="#07-cpp">7. C++ через ARC</a><a href="#08-related-topics">8. Суміжні теми: радіо, захист коду, Linux, OpenCV</a><a href="#09-questions">9. 40 запитань для самоперевірки</a><a href="#10-answers">10. Відповіді до завдань</a><a href="#glossary">Словник термінів</a></nav><main><section id="README"><h1 id="README-roadmap-cc-embedded-для-ios-розробника">ROADMAP: C/C++ Embedded для iOS-розробника</h1>
-<p>Довідник для тих, хто переходить з iOS-розробки до embedded: C, робота коду із залізом, інтерфейси, базова електроніка та пошук несправностей.</p>
-<p>Кожна тема пояснена через знайоме iOS-розробнику: Swift, Objective-C, UIKit, GCD. Де це доречно, є аналогії з асемблером x86 і MS-DOS.</p>
-<h2 id="README-розділи">Розділи</h2>
+  </style></head><body><nav><a href="#README">Про посібник</a><a href="#01-memory-pointers">1. Пам'ять і вказівники</a><a href="#02-bits-registers">2. Біти, числа, регістри</a><a href="#03-microcontroller">3. Мікроконтролер зсередини</a><a href="#04-practice-esp32">4. Практика: ESP32 у браузері</a><a href="#05-interfaces">5. Інтерфейси та протоколи</a><a href="#06-electronics">6. Електроніка, схеми, datasheet</a><a href="#07-cpp">7. C++ через ARC</a><a href="#08-related-topics">8. Суміжні теми: радіо, захист коду, Linux, OpenCV</a><a href="#09-questions">9. 40 запитань для самоперевірки</a><a href="#10-answers">10. Відповіді до завдань</a><a href="#glossary">Словник термінів</a></nav><main><section id="README">
+<div align="center"><h1 id="-embedded-roadmap">🧭 Embedded Roadmap</h1>
+<h3 id="cc-embedded-для-ios-розробника-память-залізо-інтерфейси-й-пошук-несправностей--з-прикладами-схемами-та-практикою-в-симуляторі">C/C++ embedded для iOS-розробника: пам&#39;ять, залізо, інтерфейси й пошук несправностей — з прикладами, схемами та практикою в симуляторі</h3>
+<p><a href="https://github.com/dsprogramming/embedded-roadmap/actions/workflows/checks.yml"><img src="https://github.com/dsprogramming/embedded-roadmap/actions/workflows/checks.yml/badge.svg" alt="Checks"></a>
+<a href="#README"><img src="https://img.shields.io/badge/language-%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%B0-FFD500?labelColor=0057B7" alt="Language"></a>
+<a href="#-розділи"><img src="https://img.shields.io/badge/chapters-10-1575F9" alt="Chapters"></a>
+<a href="images/"><img src="https://img.shields.io/badge/diagrams-29-7B5EA7" alt="Diagrams"></a>
+<a href="code/"><img src="https://img.shields.io/badge/examples-22-2EA44F" alt="Examples"></a>
+<a href="#09-questions"><img src="https://img.shields.io/badge/self--check-40%20questions-orange" alt="Self-check"></a>
+<a href="ROADMAP.md"><img src="https://img.shields.io/badge/status-work%20in%20progress-F59E0B" alt="Status"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-noncommercial-black" alt="License"></a></p>
+</div><p>Довідник для тих, хто переходить з iOS-розробки до embedded: C, робота коду із залізом, інтерфейси, базова електроніка та пошук несправностей.</p>
+<p>Кожна тема пояснена через знайоме iOS-розробнику: Swift, Objective-C, UIKit, GCD.
+Де доречно, є аналогії з асемблером x86 і MS-DOS.</p>
+<p>Усі розділи також зібрані в одну <a href="#README">HTML-сторінку для браузера</a> — зручно читати офлайн.
+Джерело істини — Markdown-розділи.</p>
+<blockquote class="callout callout-tip"><p><strong>🌱 Живий посібник.</strong> Розділи уточнюються, отримують нові приклади, схеми й завдання; посібник не вважається завершеним.
+Що й де планується розширити — у <a href="ROADMAP.md">дорожній карті</a>. Щоб стежити за змінами, додай репозиторій у Watch або Star.</p></blockquote>
+<hr>
+<h2 id="-зміст">📑 Зміст</h2>
+<ul>
+<li><a href="#-що-це-і-чим-це-не-є">⚠️ Що це і чим це не є</a></li>
+<li><a href="#-що-всередині">📚 Що всередині</a></li>
+<li><a href="#-розділи">📖 Розділи</a></li>
+<li><a href="#-з-чого-почати">🚦 З чого почати</a></li>
+<li><a href="#-як-працювати-з-прикладами">🧪 Як працювати з прикладами</a></li>
+<li><a href="#-статус-і-план">🗺️ Статус і план</a></li>
+<li><a href="#-структура">🗂️ Структура</a></li>
+<li><a href="#-перевірки">✅ Перевірки</a></li>
+<li><a href="#-повязані-проєкти">🔗 Пов&#39;язані проєкти</a></li>
+<li><a href="#-ліцензія">📄 Ліцензія</a></li>
+</ul>
+<hr>
+<h2 id="-що-це-і-чим-це-не-є">⚠️ Що це і чим це не є</h2>
+<p><strong>Це загальний навчальний довідник</strong> для розробників, які вже знають Swift або Objective-C і хочуть зрозуміти, як код працює із залізом.
+Він не прив&#39;язаний до конкретної плати, компанії чи навчальної програми: приклади показують підхід, а не єдиний правильний вибір.</p>
+<p><strong>Це не повний курс і не заміна документації.</strong>
+Тут є базовий матеріал, приклади й завдання, але глибина, що залежить від конкретного чипа, HAL і версії SDK, залишається за datasheet і reference manual.
+Код у розділах навчальний: його потрібно адаптувати до своєї плати, інструментів і вимог.</p>
+<hr>
+<h2 id="-що-всередині">📚 Що всередині</h2>
 <table>
 <thead>
-<tr class="header">
-<th>№</th>
-<th>Розділ</th>
-<th>Читати</th>
-<th>З практикою</th>
+<tr>
+<th></th>
+<th>Тема</th>
+<th>Що є в посібнику</th>
 </tr>
 </thead>
-<tbody>
-<tr class="odd">
-<td>1 ⭐</td>
-<td><a href="#01-memory-pointers">Пам'ять і вказівники</a></td>
-<td>10 хв</td>
-<td>30 хв</td>
+<tbody><tr>
+<td>🧠</td>
+<td><strong>Пам&#39;ять і C</strong></td>
+<td>Стек, купа, вказівники, масиви, рядки, <code>static</code>, <code>const</code>, <code>extern</code>, структури, callback</td>
 </tr>
-<tr class="even">
-<td>2 ⭐</td>
+<tr>
+<td>🔢</td>
+<td><strong>Біти й регістри</strong></td>
+<td>Типи фіксованого розміру, hex, маски, endianness, <code>volatile</code>, memory-mapped I/O</td>
+</tr>
+<tr>
+<td>🧩</td>
+<td><strong>Мікроконтролер</strong></td>
+<td>Периферія, головний цикл, переривання, кінцевий автомат, super loop і RTOS, watchdog</td>
+</tr>
+<tr>
+<td>🛠️</td>
+<td><strong>Практика ESP32</strong></td>
+<td>Сім проєктів у Wokwi: GPIO, переривання, ADC/PWM, I2C, MPU6050, команди через UART</td>
+</tr>
+<tr>
+<td>🔌</td>
+<td><strong>Інтерфейси</strong></td>
+<td>UART, I2C, SPI, CAN, пакети, CRC, кільцевий буфер</td>
+</tr>
+<tr>
+<td>🔋</td>
+<td><strong>Електроніка</strong></td>
+<td>Закон Ома, pull-up/pull-down, debounce, схеми, datasheet, прилади, паяння, діагностика</td>
+</tr>
+<tr>
+<td>🧱</td>
+<td><strong>C++</strong></td>
+<td>RAII, розумні вказівники, <code>virtual</code>, посилання, embedded-обмеження, <code>extern &quot;C&quot;</code></td>
+</tr>
+<tr>
+<td>🧭</td>
+<td><strong>Суміжні теми</strong></td>
+<td>Радіо, захист прошивки, Linux, OpenCV, Git</td>
+</tr>
+<tr>
+<td>❓</td>
+<td><strong>Самоперевірка</strong></td>
+<td>40 запитань із короткими відповідями</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="-розділи">📖 Розділи</h2>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Розділ</th>
+<th>Про що</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><a href="#01-memory-pointers">Пам&#39;ять і вказівники</a></td>
+<td>Стек і купа, вказівники, масиви, рядки, <code>static</code>/<code>const</code>/<code>extern</code>, структури, callback</td>
+</tr>
+<tr>
+<td>2</td>
 <td><a href="#02-bits-registers">Біти, числа, регістри</a></td>
-<td>10 хв</td>
-<td>30 хв</td>
+<td>Типи фіксованого розміру, hex, бітові операції, endianness, регістри периферії, <code>volatile</code></td>
 </tr>
-<tr class="odd">
-<td>3 ⭐</td>
+<tr>
+<td>3</td>
 <td><a href="#03-microcontroller">Мікроконтролер зсередини</a></td>
-<td>10 хв</td>
-<td>15 хв</td>
+<td>Популярні MCU, периферія, головний цикл, переривання, кінцевий автомат, super loop і RTOS</td>
 </tr>
-<tr class="even">
+<tr>
 <td>4</td>
 <td><a href="#04-practice-esp32">Практика: ESP32 у браузері</a></td>
-<td>10 хв</td>
-<td>50 хв</td>
+<td>Сім проєктів у Wokwi: від мигання світлодіодом до драйвера MPU6050 і команд через UART</td>
 </tr>
-<tr class="odd">
-<td>5 ⭐</td>
+<tr>
+<td>5</td>
 <td><a href="#05-interfaces">Інтерфейси та протоколи</a></td>
-<td>10 хв</td>
-<td>25 хв</td>
+<td>UART, I2C, SPI, CAN, формат пакета, CRC, кільцевий буфер</td>
 </tr>
-<tr class="even">
+<tr>
 <td>6</td>
 <td><a href="#06-electronics">Електроніка, схеми, datasheet</a></td>
-<td>10 хв</td>
-<td>20 хв</td>
+<td>Базові схеми, pull-up/pull-down, вимірювання, паяння, пошук несправностей</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>7</td>
 <td><a href="#07-cpp">C++ через ARC</a></td>
-<td>7 хв</td>
-<td>15 хв</td>
+<td>RAII, розумні вказівники, <code>virtual</code>, посилання, C++ в embedded, <code>extern &quot;C&quot;</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>8</td>
 <td><a href="#08-related-topics">Суміжні теми: радіо, захист коду, Linux, OpenCV</a></td>
-<td>7 хв</td>
-<td>7 хв</td>
+<td>Огляд суміжних напрямків і містків з iOS</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>9</td>
 <td><a href="#09-questions">40 запитань для самоперевірки</a></td>
-<td>10 хв</td>
-<td>20 хв</td>
+<td>Короткі запитання з відповідями за темами C, бітів, мікроконтролера, інтерфейсів, електроніки й суміжних тем</td>
 </tr>
-<tr class="even">
-<td></td>
+<tr>
+<td>10</td>
 <td><a href="#10-answers">Відповіді до завдань</a></td>
-<td></td>
-<td></td>
+<td>Розв&#39;язки й пояснення до завдань</td>
 </tr>
-<tr class="odd">
+<tr>
 <td></td>
 <td><a href="#glossary">Словник термінів</a></td>
-<td></td>
-<td></td>
+<td>Короткі означення з посиланнями на розділи</td>
 </tr>
-</tbody>
-</table>
-<p>⭐ найважливіші розділи.</p>
-<h2 id="README-три-маршрути">Три маршрути</h2>
-<p><strong>1 година.</strong> Прочитай розділи з ⭐. Код переглянь, але не запускай.</p>
-<p><strong>2 години.</strong> Те саме, плюс запусти проєкти 01, 03 і 06 з розділу 4.</p>
-<p><strong>Повний курс.</strong> Усі розділи з практикою і завданнями, приблизно 4 години. Зручно розбити на два заходи: розділи 1–5 і 6–9.</p>
-<h2 id="README-як-вчити-щоб-запамяталося">Як вчити, щоб запам'яталося</h2>
-<ol type="1">
-<li>Прочитай приклад і <strong>до запуску</strong> спробуй передбачити, що він виведе.</li>
+</tbody></table>
+<hr>
+<h2 id="-з-чого-почати">🚦 З чого почати</h2>
+<p>Посібник побудований як послідовність, але його не обов&#39;язково читати від першого до останнього.
+Обери точку входу за своїм досвідом:</p>
+<ul>
+<li><strong>Якщо ти iOS-розробник і хочеш пройти шлях від основ:</strong> <a href="#01-memory-pointers">пам&#39;ять і вказівники</a>, <a href="#02-bits-registers">біти й регістри</a>, <a href="#03-microcontroller">мікроконтролер зсередини</a>, <a href="#04-practice-esp32">практика на ESP32</a>. Далі — інтерфейси, електроніка й C++.</li>
+<li><strong>Якщо ти вже знаєш C:</strong> почни з <a href="#03-microcontroller">мікроконтролера</a>, <a href="#05-interfaces">інтерфейсів</a> та <a href="#06-electronics">електроніки</a>, а потім перевір себе на <a href="#09-questions">40 запитаннях</a>.</li>
+<li><strong>Якщо тебе цікавить практика:</strong> відкривай <a href="#04-practice-esp32">ESP32 у браузері</a> і проходь проєкти по одному.</li>
+<li><strong>Якщо хочеш освіжити окрему тему:</strong> <a href="#-зміст">зміст</a> і <a href="#glossary">словник</a> допоможуть знайти потрібне.</li>
+</ul>
+<hr>
+<h2 id="-як-працювати-з-прикладами">🧪 Як працювати з прикладами</h2>
+<p>У розділах є короткі програми, які можна запустити локально або в симуляторі.
+Перед запуском спробуй передбачити результат — це головна вправа.</p>
+<p><strong>C і C++</strong> (macOS, з папки <code>code/c</code> або <code>code/cpp</code>):</p>
+<pre><code class="language-bash">clang -std=c11 -Wall -Wextra -fsanitize=address,undefined 01_pointers.c -o demo &amp;&amp; ./demo
+clang++ -std=c++17 -Wall -Wextra 01_raii.cpp -o demo &amp;&amp; ./demo
+</code></pre>
+<p><code>-fsanitize=address,undefined</code> це той самий Address Sanitizer, що вмикається у схемі Xcode.
+Він одразу покаже вихід за межі масиву.</p>
+<p><strong>ESP32.</strong> Відкрий <a href="https://wokwi.com">wokwi.com</a> і створи проєкт ESP32, або візьми готовий із <a href="code/esp32"><code>code/esp32</code></a>.
+Покроково — у <a href="#04-practice-esp32">розділі 4</a>.</p>
+<p><strong>Як читати тему, щоб вона запам&#39;яталася:</strong></p>
+<ol>
+<li>Прочитай приклад і <strong>до запуску</strong> передбач, що він виведе.</li>
 <li>Запусти та порівняй.</li>
-<li>Зміни щось у коді та знову передбач результат.</li>
+<li>Зміни щось у коді й знову передбач результат.</li>
 <li>Перекажи тему своїми словами двома реченнями.</li>
 </ol>
-<h2 id="README-як-запускати-код">Як запускати код</h2>
-<p><strong>C і C++ на Mac</strong>, у Terminal з папки <code>code/c</code> або <code>code/cpp</code>:</p>
-<div class="sourceCode" id="README-cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="README-cb1-1"><a href="#README-cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">clang</span> <span class="at">-std</span><span class="op">=</span>c11 <span class="at">-Wall</span> <span class="at">-Wextra</span> <span class="at">-fsanitize</span><span class="op">=</span>address,undefined 01_pointers.c <span class="at">-o</span> demo <span class="kw">&amp;&amp;</span> <span class="ex">./demo</span></span>
-<span id="README-cb1-2"><a href="#README-cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">clang</span>++ <span class="at">-std</span><span class="op">=</span>c++17 <span class="at">-Wall</span> <span class="at">-Wextra</span> 01_raii.cpp <span class="at">-o</span> demo <span class="kw">&amp;&amp;</span> <span class="ex">./demo</span></span></code></pre></div>
-<p><code>-fsanitize=address,undefined</code> це той самий Address Sanitizer, що вмикається у схемі Xcode. Він одразу покаже вихід за межі масиву.</p>
-<p><strong>ESP32</strong> у браузері на <a href="https://wokwi.com">wokwi.com</a>. Покроково в <a href="#04-practice-esp32">розділі 4</a>.</p>
-<h2 id="README-що-в-папці">Що в папці</h2>
-<pre><code>README.md              цей файл
-01 ... 10 .md          розділи
-glossary.md            словник термінів
-Embedded_Roadmap.html  усі розділи однією сторінкою для браузера
-images/                схеми
-code/c/                12 програм на C
-code/cpp/              3 програми на C++
-code/esp32/            7 проєктів: sketch.ino + diagram.json</code></pre>
-</section><section id="01-memory-pointers"><h1 id="01-memory-pointers-1-память-і-вказівники-">1. Пам'ять і вказівники ⭐</h1>
+<hr>
+<h2 id="-статус-і-план">🗺️ Статус і план</h2>
+<p><strong>Статус:</strong> у розвитку (work in progress).
+Базовий набір уже є: 10 розділів, 29 схем, 22 приклади й 40 запитань самоперевірки.
+Але це не фінальна версія: частина тем розкрита оглядово, а деякі приклади чекають на розширення.</p>
+<p>Найближчі напрямки:</p>
+<ul>
+<li>більше прикладів і завдань до наявних розділів;</li>
+<li>глибші теми: ARM Cortex-M/STM32, RTOS, завантажувачі й OTA, налагодження, тестування прошивок;</li>
+<li>більше схем і сценаріїв пошуку несправностей;</li>
+<li>оновлення HTML-версії разом із розділами.</li>
+</ul>
+<p>Це напрямок розвитку, а не фіксований графік.
+Детально, з розподілом за розділами — у <a href="ROADMAP.md">ROADMAP.md</a>.</p>
+<hr>
+<h2 id="-структура">🗂️ Структура</h2>
+<pre><code class="language-text">embedded-roadmap/
+├── README.md
+├── ROADMAP.md
+├── LICENSE
+├── Embedded_Roadmap.html
+├── 01-memory-pointers.md ... 10-answers.md
+├── glossary.md
+├── code/
+│   ├── c/                  12 програм
+│   ├── cpp/                3 програми
+│   └── esp32/              7 проєктів для Wokwi
+├── images/                 29 схем
+├── ci/
+│   └── check_links.py      перевірка посилань і якорів
+└── .github/workflows/checks.yml
+</code></pre>
+<hr>
+<h2 id="-перевірки">✅ Перевірки</h2>
+<p>Локальні посилання, якорі, зображення, файли прикладів і згенерована HTML-версія перевіряються одним скриптом:</p>
+<pre><code class="language-bash">python3 ci/check_links.py
+</code></pre>
+<p>Скрипт використовує лише стандартну бібліотеку Python.
+Той самий скрипт запускається в CI на кожен push і pull request — <a href=".github/workflows/checks.yml">workflow</a>.</p>
+<hr>
+<h2 id="-повязані-проєкти">🔗 Пов&#39;язані проєкти</h2>
+<p>Інші відкриті проєкти автора:</p>
+<table>
+<thead>
+<tr>
+<th>Проєкт</th>
+<th>Що показує</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/dsprogramming/mobile-team-handbook">Mobile Team Handbook</a></td>
+<td>Інженерні практики продуктових команд: вимоги, тести, AI-агенти, QA, аналітика й процес — з прикладами, шаблонами й перевірками</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code">RouteReady</a></td>
+<td>Навчальний iOS-застосунок із документацією, тестами й агентною інфраструктурою</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dsprogramming/spec-to-project">spec-to-project</a></td>
+<td>Генерація Xcode або Android проєкту з Markdown-специфікації</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="-ліцензія">📄 Ліцензія</h2>
+<p><a href="LICENSE">Некомерційна ліцензія</a> © 2026 Oleksandr Abakumov.</p>
+<p>Текст і приклади призначені для навчання; умови використання описані в <a href="LICENSE">LICENSE</a>.
+Питання й пропозиції — через <a href="https://github.com/dsprogramming/embedded-roadmap/issues">Issues</a>.</p>
+
+<section id="01-memory-pointers"><h1 id="01-memory-pointers-1-память-і-вказівники">1. Пам'ять і вказівники</h1>
 <p><strong>Навіщо:</strong> це основа мови C. Без розуміння стеку, купи та вказівників решта тем не складеться.</p>
 <h2 id="01-memory-pointers-терміни">Терміни</h2>
 <table>
@@ -567,7 +720,7 @@ button 3, presses: 2</code></pre>
 <p><a href="#10-answers">Відповіді</a></p>
 <hr />
 <p><a href="#README">Зміст</a> · Далі: <a href="#02-bits-registers">2. Біти, числа, регістри</a></p>
-</section><section id="02-bits-registers"><h1 id="02-bits-registers-2-біти-числа-регістри-">2. Біти, числа, регістри ⭐</h1>
+</section><section id="02-bits-registers"><h1 id="02-bits-registers-2-біти-числа-регістри">2. Біти, числа, регістри</h1>
 <p><strong>Навіщо:</strong> уся робота із залізом зводиться до зміни окремих бітів за певними адресами. Досвід з асемблером тут стане в пригоді.</p>
 <h2 id="02-bits-registers-терміни">Терміни</h2>
 <table>
@@ -666,7 +819,7 @@ button 3, presses: 2</code></pre>
 <div class="sourceCode" id="02-bits-registers-cb2"><pre class="sourceCode c"><code class="sourceCode c"><span id="02-bits-registers-cb2-1"><a href="#02-bits-registers-cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">uint8_t</span> x <span class="op">=</span> <span class="dv">255</span><span class="op">;</span></span>
 <span id="02-bits-registers-cb2-2"><a href="#02-bits-registers-cb2-2" aria-hidden="true" tabindex="-1"></a>x<span class="op">++;</span>        <span class="co">// 0, жодного попередження</span></span></code></pre></div>
 <p>Для беззнакових типів таке переповнення дозволене й передбачуване. Для знакових <code>int</code> це <strong>undefined behavior</strong>.</p>
-<h2 id="02-bits-registers-22-hex-за-одну-хвилину">2.2. Hex за одну хвилину</h2>
+<h2 id="02-bits-registers-22-шістнадцяткові-числа">2.2. Шістнадцяткові числа</h2>
 <p>Одна hex-цифра це чотири біти. Досить пам'ятати ваги <strong>8 4 2 1</strong>.</p>
 <pre><code>0xB5
   B = 11 = 8 + 2 + 1 = 1011
@@ -930,7 +1083,7 @@ pin 2 = 1, pin 3 = 0</code></pre>
 <p><a href="#10-answers">Відповіді</a></p>
 <hr />
 <p><a href="#01-memory-pointers">Назад</a> · <a href="#README">Зміст</a> · Далі: <a href="#03-microcontroller">3. Мікроконтролер зсередини</a></p>
-</section><section id="03-microcontroller"><h1 id="03-microcontroller-3-мікроконтролер-зсередини-">3. Мікроконтролер зсередини ⭐</h1>
+</section><section id="03-microcontroller"><h1 id="03-microcontroller-3-мікроконтролер-зсередини">3. Мікроконтролер зсередини</h1>
 <p><strong>Навіщо:</strong> базові терміни, без яких не прочитати жодної документації: GPIO, ISR, PWM, DMA, RTOS.</p>
 <p><img src="images/09-mcu-inside.png" alt="Мікроконтролер" /></p>
 <p><strong>Мікроконтролер</strong> (MCU) це процесор, пам'ять і периферія в одному чипі. На відміну від iPhone, зазвичай без повноцінної операційної системи: після ввімкнення одразу виконується <code>main()</code>.</p>
@@ -1514,7 +1667,7 @@ pin 2 = 1, pin 3 = 0</code></pre>
 <li><label><input type="checkbox" />видали дріт SDA і запусти ще раз;</label></li>
 <li><label><input type="checkbox" />з'єднай <code>AD0</code> датчика з <code>3V3</code>. Адреса стане <code>0x69</code>: так на одну шину ставлять два однакові датчики.</label></li>
 </ul>
-<h2 id="04-practice-esp32-проєкт-06-драйвер-датчика-за-документацією-">Проєкт 06. Драйвер датчика за документацією ⭐</h2>
+<h2 id="04-practice-esp32-проєкт-06-драйвер-датчика-за-документацією">Проєкт 06. Драйвер датчика за документацією</h2>
 <p>Головний проєкт розділу. Беремо з документації чотири числа й пишемо драйвер без бібліотек.</p>
 <table>
 <thead>
@@ -1691,7 +1844,7 @@ pin 2 = 1, pin 3 = 0</code></pre>
 <p>Симулятор добре перевіряє логіку, але не покаже поганої пайки, завад і просідання живлення.</p>
 <hr />
 <p><a href="#03-microcontroller">Назад</a> · <a href="#README">Зміст</a> · Далі: <a href="#05-interfaces">5. Інтерфейси та протоколи</a></p>
-</section><section id="05-interfaces"><h1 id="05-interfaces-5-інтерфейси-та-протоколи-">5. Інтерфейси та протоколи ⭐</h1>
+</section><section id="05-interfaces"><h1 id="05-interfaces-5-інтерфейси-та-протоколи">5. Інтерфейси та протоколи</h1>
 <p><strong>Навіщо:</strong> UART, I2C і SPI є майже в кожному пристрої. Треба розуміти, чим вони відрізняються і коли який вибрати.</p>
 <h2 id="05-interfaces-порівняння">Порівняння</h2>
 <table>
