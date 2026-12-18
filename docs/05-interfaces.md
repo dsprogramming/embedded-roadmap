@@ -77,7 +77,7 @@ UART і радіо дають **потік байтів**, а не повідо�
 
 Байти приходять по одному, тому парсер пам'ятає, на чому зупинився. У Swift це був би `enum State` з associated values, а тут `enum` і `struct`.
 
-Програма [`code/c/10_packet_parser.c`](code/c/10_packet_parser.c):
+Програма [`code/c/10_packet_parser.c`](../code/c/10_packet_parser.c):
 
 ```c
 // Розбір пакета [0xAA][len][data...][xor] по одному байту
@@ -162,7 +162,7 @@ packet, 1 bytes: 42
 
 Проста сума або XOR не помітить переставлених байтів. **CRC** залежить від порядку й ловить значно більше помилок.
 
-Програма [`code/c/11_crc8.c`](code/c/11_crc8.c) рахує обидві для `01 02 03` і `02 01 03`:
+Програма [`code/c/11_crc8.c`](../code/c/11_crc8.c) рахує обидві для `01 02 03` і `02 01 03`:
 
 ```text
 xor: 00 and 00
@@ -177,7 +177,7 @@ XOR однаковий, тобто помилку пропущено. CRC різ
 
 ![Кільцевий буфер](images/23-ring-buffer.png)
 
-Програма [`code/c/09_ring_buffer.c`](code/c/09_ring_buffer.c):
+Програма [`code/c/09_ring_buffer.c`](../code/c/09_ring_buffer.c):
 
 ```c
 // Кільцевий буфер: переривання кладе байти, головний цикл забирає
@@ -244,4 +244,4 @@ A B C D E F G
 [Відповіді](10-answers.md#розділ-5)
 
 ---
-[Назад](04-practice-esp32.md) · [Зміст](README.md) · Далі: [6. Електроніка, схеми, datasheet](06-electronics.md)
+[Назад](04-practice-esp32.md) · [Зміст](../README.md) · Далі: [6. Електроніка, схеми, datasheet](06-electronics.md)

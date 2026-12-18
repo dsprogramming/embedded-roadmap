@@ -44,10 +44,10 @@ code span.al { color: #ef2929; } /* Alert */
 <a href="#README"><img src="https://img.shields.io/badge/language-%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%B0-FFD500?labelColor=0057B7" alt="Language"></a>
 <a href="#-розділи"><img src="https://img.shields.io/badge/chapters-10-1575F9" alt="Chapters"></a>
 <a href="images/"><img src="https://img.shields.io/badge/diagrams-29-7B5EA7" alt="Diagrams"></a>
-<a href="code/"><img src="https://img.shields.io/badge/examples-22-2EA44F" alt="Examples"></a>
+<a href="../code/"><img src="https://img.shields.io/badge/examples-22-2EA44F" alt="Examples"></a>
 <a href="#09-questions"><img src="https://img.shields.io/badge/self--check-40%20questions-orange" alt="Self-check"></a>
 <a href="ROADMAP.md"><img src="https://img.shields.io/badge/status-work%20in%20progress-F59E0B" alt="Status"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/license-noncommercial-black" alt="License"></a></p>
+<a href="../LICENSE"><img src="https://img.shields.io/badge/license-noncommercial-black" alt="License"></a></p>
 </div><p>Довідник для тих, хто переходить з iOS-розробки до embedded: C, робота коду із залізом, інтерфейси, базова електроніка та пошук несправностей.</p>
 <p>Кожна тема пояснена через знайоме iOS-розробнику: Swift, Objective-C, UIKit, GCD.
 Де доречно, є аналогії з асемблером x86 і MS-DOS.</p>
@@ -218,7 +218,7 @@ clang++ -std=c++17 -Wall -Wextra 01_raii.cpp -o demo &amp;&amp; ./demo
 </code></pre>
 <p><code>-fsanitize=address,undefined</code> це той самий Address Sanitizer, що вмикається у схемі Xcode.
 Він одразу покаже вихід за межі масиву.</p>
-<p><strong>ESP32.</strong> Відкрий <a href="https://wokwi.com">wokwi.com</a> і створи проєкт ESP32, або візьми готовий із <a href="code/esp32"><code>code/esp32</code></a>.
+<p><strong>ESP32.</strong> Відкрий <a href="https://wokwi.com">wokwi.com</a> і створи проєкт ESP32, або візьми готовий із <a href="../code/esp32"><code>code/esp32</code></a>.
 Покроково — у <a href="#04-practice-esp32">розділі 4</a>.</p>
 <p><strong>Як читати тему, щоб вона запам&#39;яталася:</strong></p>
 <ol>
@@ -245,16 +245,17 @@ clang++ -std=c++17 -Wall -Wextra 01_raii.cpp -o demo &amp;&amp; ./demo
 <h2 id="-структура">🗂️ Структура</h2>
 <pre><code class="language-text">embedded-roadmap/
 ├── README.md
-├── ROADMAP.md
 ├── LICENSE
-├── Embedded_Roadmap.html
-├── 01-memory-pointers.md ... 10-answers.md
-├── glossary.md
+├── docs/
+│   ├── 01-memory-pointers.md ... 10-answers.md
+│   ├── glossary.md
+│   ├── ROADMAP.md
+│   ├── Embedded_Roadmap.html
+│   └── images/                 29 схем
 ├── code/
 │   ├── c/                  12 програм
 │   ├── cpp/                3 програми
 │   └── esp32/              7 проєктів для Wokwi
-├── images/                 29 схем
 ├── ci/
 │   └── check_links.py      перевірка посилань і якорів
 └── .github/workflows/checks.yml
@@ -265,7 +266,7 @@ clang++ -std=c++17 -Wall -Wextra 01_raii.cpp -o demo &amp;&amp; ./demo
 <pre><code class="language-bash">python3 ci/check_links.py
 </code></pre>
 <p>Скрипт використовує лише стандартну бібліотеку Python.
-Той самий скрипт запускається в CI на кожен push і pull request — <a href=".github/workflows/checks.yml">workflow</a>.</p>
+Той самий скрипт запускається в CI на кожен push і pull request — <a href="../.github/workflows/checks.yml">workflow</a>.</p>
 <hr>
 <h2 id="-повязані-проєкти">🔗 Пов&#39;язані проєкти</h2>
 <p>Інші відкриті проєкти автора:</p>
@@ -291,8 +292,8 @@ clang++ -std=c++17 -Wall -Wextra 01_raii.cpp -o demo &amp;&amp; ./demo
 </tbody></table>
 <hr>
 <h2 id="-ліцензія">📄 Ліцензія</h2>
-<p><a href="LICENSE">Некомерційна ліцензія</a> © 2026 Oleksandr Abakumov.</p>
-<p>Текст і приклади призначені для навчання; умови використання описані в <a href="LICENSE">LICENSE</a>.
+<p><a href="../LICENSE">Некомерційна ліцензія</a> © 2026 Oleksandr Abakumov.</p>
+<p>Текст і приклади призначені для навчання; умови використання описані в <a href="../LICENSE">LICENSE</a>.
 Питання й пропозиції — через <a href="https://github.com/dsprogramming/embedded-roadmap/issues">Issues</a>.</p>
 
 <section id="01-memory-pointers"><h1 id="01-memory-pointers-1-память-і-вказівники">1. Пам'ять і вказівники</h1>
@@ -437,7 +438,7 @@ clang++ -std=c++17 -Wall -Wextra 01_raii.cpp -o demo &amp;&amp; ./demo
 </tbody>
 </table>
 <p><strong>Аналогія з Objective-C:</strong> <code>NSError **error</code> це вказівник на вказівник. Метод записує туди адресу створеної помилки.</p>
-<p>Повна програма <a href="code/c/01_pointers.c"><code>code/c/01_pointers.c</code></a>:</p>
+<p>Повна програма <a href="../code/c/01_pointers.c"><code>code/c/01_pointers.c</code></a>:</p>
 <div class="sourceCode" id="01-memory-pointers-cb4"><pre class="sourceCode c"><code class="sourceCode c"><span id="01-memory-pointers-cb4-1"><a href="#01-memory-pointers-cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Вказівники: адреса, розіменування, зміна змінної через функцію</span></span>
 <span id="01-memory-pointers-cb4-2"><a href="#01-memory-pointers-cb4-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
 <span id="01-memory-pointers-cb4-3"><a href="#01-memory-pointers-cb4-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -494,7 +495,7 @@ after swap: a = 2, b = 1</code></pre>
 <span id="01-memory-pointers-cb7-3"><a href="#01-memory-pointers-cb7-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Тому довжину передають окремо. У Swift масив сам знає <code>count</code>. Найближчий аналог пари «вказівник + довжина» це <code>UnsafeBufferPointer</code>.</p>
 <p>Друга пастка: вихід за межі. Swift зупинить програму з <code>Index out of range</code>. C мовчки запише в чужу пам'ять.</p>
-<p>Програма <a href="code/c/02_arrays.c"><code>code/c/02_arrays.c</code></a>:</p>
+<p>Програма <a href="../code/c/02_arrays.c"><code>code/c/02_arrays.c</code></a>:</p>
 <div class="sourceCode" id="01-memory-pointers-cb8"><pre class="sourceCode c"><code class="sourceCode c"><span id="01-memory-pointers-cb8-1"><a href="#01-memory-pointers-cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Масиви: арифметика вказівників, довжина, перевертання буфера</span></span>
 <span id="01-memory-pointers-cb8-2"><a href="#01-memory-pointers-cb8-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdint.h&gt;</span></span>
 <span id="01-memory-pointers-cb8-3"><a href="#01-memory-pointers-cb8-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
@@ -586,7 +587,7 @@ count = 4, sum = 100
 </tr>
 </tbody>
 </table>
-<p>Програма <a href="code/c/03_memory.c"><code>code/c/03_memory.c</code></a>:</p>
+<p>Програма <a href="../code/c/03_memory.c"><code>code/c/03_memory.c</code></a>:</p>
 <div class="sourceCode" id="01-memory-pointers-cb12"><pre class="sourceCode c"><code class="sourceCode c"><span id="01-memory-pointers-cb12-1"><a href="#01-memory-pointers-cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">// static, стек, купа: хто скільки живе</span></span>
 <span id="01-memory-pointers-cb12-2"><a href="#01-memory-pointers-cb12-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
 <span id="01-memory-pointers-cb12-3"><a href="#01-memory-pointers-cb12-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdlib.h&gt;</span></span>
@@ -630,7 +631,7 @@ sensor, 6 chars</code></pre>
 <span id="01-memory-pointers-cb14-2"><a href="#01-memory-pointers-cb14-2" aria-hidden="true" tabindex="-1"></a>MemoryLayout<span class="op">&lt;</span>Wasteful<span class="op">&gt;.</span>size     <span class="co">// 9</span></span>
 <span id="01-memory-pointers-cb14-3"><a href="#01-memory-pointers-cb14-3" aria-hidden="true" tabindex="-1"></a>MemoryLayout<span class="op">&lt;</span>Wasteful<span class="op">&gt;.</span>stride   <span class="co">// 12, стільки займає елемент масиву</span></span></code></pre></div>
 <p><strong>Чому це важливо:</strong> якщо надіслати структуру байтами через UART, порожні байти теж підуть у лінію, а на іншому пристрої розкладка може бути іншою. Тому поля пакують по одному.</p>
-<p>Програма <a href="code/c/04_struct.c"><code>code/c/04_struct.c</code></a> виведе:</p>
+<p>Програма <a href="../code/c/04_struct.c"><code>code/c/04_struct.c</code></a> виведе:</p>
 <pre class="text"><code>Wasteful: 12 bytes
 Compact:  8 bytes
 10 20 30</code></pre>
@@ -655,7 +656,7 @@ Compact:  8 bytes
 </tbody>
 </table>
 <p><strong>Аналогія з iOS:</strong> у Core Foundation callback теж отримує <code>void *info</code>.</p>
-<p>Програма <a href="code/c/05_callback.c"><code>code/c/05_callback.c</code></a>:</p>
+<p>Програма <a href="../code/c/05_callback.c"><code>code/c/05_callback.c</code></a>:</p>
 <div class="sourceCode" id="01-memory-pointers-cb16"><pre class="sourceCode c"><code class="sourceCode c"><span id="01-memory-pointers-cb16-1"><a href="#01-memory-pointers-cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Вказівник на функцію: callback у C</span></span>
 <span id="01-memory-pointers-cb16-2"><a href="#01-memory-pointers-cb16-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
 <span id="01-memory-pointers-cb16-3"><a href="#01-memory-pointers-cb16-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -874,7 +875,7 @@ button 3, presses: 2</code></pre>
 <div class="sourceCode" id="02-bits-registers-cb6"><pre class="sourceCode c"><code class="sourceCode c"><span id="02-bits-registers-cb6-1"><a href="#02-bits-registers-cb6-1" aria-hidden="true" tabindex="-1"></a><span class="dt">uint8_t</span> mode <span class="op">=</span> <span class="op">(</span>status <span class="op">&gt;&gt;</span> <span class="dv">1</span><span class="op">)</span> <span class="op">&amp;</span> <span class="bn">0x07</span><span class="op">;</span>   <span class="co">// 0x07 = 0000 0111, три біти</span></span></code></pre></div>
 <p><strong>Записати поле:</strong> спочатку очисть його, потім додай нове значення.</p>
 <div class="sourceCode" id="02-bits-registers-cb7"><pre class="sourceCode c"><code class="sourceCode c"><span id="02-bits-registers-cb7-1"><a href="#02-bits-registers-cb7-1" aria-hidden="true" tabindex="-1"></a>status <span class="op">=</span> <span class="op">(</span>status <span class="op">&amp;</span> <span class="op">~(</span><span class="bn">0x07</span><span class="bu">u</span> <span class="op">&lt;&lt;</span> <span class="dv">1</span><span class="op">))</span> <span class="op">|</span> <span class="op">(</span><span class="dv">5</span><span class="bu">u</span> <span class="op">&lt;&lt;</span> <span class="dv">1</span><span class="op">);</span></span></code></pre></div>
-<p>Програма <a href="code/c/06_bits.c"><code>code/c/06_bits.c</code></a>:</p>
+<p>Програма <a href="../code/c/06_bits.c"><code>code/c/06_bits.c</code></a>:</p>
 <div class="sourceCode" id="02-bits-registers-cb8"><pre class="sourceCode c"><code class="sourceCode c"><span id="02-bits-registers-cb8-1"><a href="#02-bits-registers-cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Біти: увімкнути, вимкнути, перемкнути, перевірити, виділити поле</span></span>
 <span id="02-bits-registers-cb8-2"><a href="#02-bits-registers-cb8-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdint.h&gt;</span></span>
 <span id="02-bits-registers-cb8-3"><a href="#02-bits-registers-cb8-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdbool.h&gt;</span></span>
@@ -954,7 +955,7 @@ ones in 0xB5: 5</code></pre>
 <li><strong>Big-endian:</strong> старший байт перший. Так передають дані мережеві протоколи та багато датчиків, зокрема MPU6050.</li>
 </ul>
 <p>Правило: порядок дивись у документації, а число збирай зсувами, як вище. Такий код правильний на будь-якому процесорі.</p>
-<p>Програма <a href="code/c/07_numbers.c"><code>code/c/07_numbers.c</code></a>:</p>
+<p>Програма <a href="../code/c/07_numbers.c"><code>code/c/07_numbers.c</code></a>:</p>
 <div class="sourceCode" id="02-bits-registers-cb12"><pre class="sourceCode c"><code class="sourceCode c"><span id="02-bits-registers-cb12-1"><a href="#02-bits-registers-cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Розміри типів, переповнення, знак, порядок байтів</span></span>
 <span id="02-bits-registers-cb12-2"><a href="#02-bits-registers-cb12-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdint.h&gt;</span></span>
 <span id="02-bits-registers-cb12-3"><a href="#02-bits-registers-cb12-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
@@ -1020,7 +1021,7 @@ elapsed = 32</code></pre>
 <span id="02-bits-registers-cb15-3"><a href="#02-bits-registers-cb15-3" aria-hidden="true" tabindex="-1"></a>   <span class="op">(</span><span class="dt">volatile</span> <span class="dt">uint32_t</span> <span class="op">*)</span>    вважай його адресою <span class="dv">32</span><span class="op">-</span>бітного регістра</span>
 <span id="02-bits-registers-cb15-4"><a href="#02-bits-registers-cb15-4" aria-hidden="true" tabindex="-1"></a>   <span class="op">*</span>                        дай доступ до значення за цією адресою</span></code></pre></div>
 <p><strong>Крок 1 забувають найчастіше.</strong> Щоб економити енергію, периферія за замовчуванням вимкнена. Поки не подав на неї такт, записи в її регістри ігноруються, а код виглядає правильним.</p>
-<p>На практиці адреси вручну не пишуть: виробник дає готові структури на кшталт <code>GPIOC-&gt;ODR</code>. Програма <a href="code/c/08_fake_register.c"><code>code/c/08_fake_register.c</code></a> показує, як вони влаштовані, і запускається прямо на Mac:</p>
+<p>На практиці адреси вручну не пишуть: виробник дає готові структури на кшталт <code>GPIOC-&gt;ODR</code>. Програма <a href="../code/c/08_fake_register.c"><code>code/c/08_fake_register.c</code></a> показує, як вони влаштовані, і запускається прямо на Mac:</p>
 <div class="sourceCode" id="02-bits-registers-cb16"><pre class="sourceCode c"><code class="sourceCode c"><span id="02-bits-registers-cb16-1"><a href="#02-bits-registers-cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Регістри без заліза: звичайні змінні замість справжніх адрес</span></span>
 <span id="02-bits-registers-cb16-2"><a href="#02-bits-registers-cb16-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdint.h&gt;</span></span>
 <span id="02-bits-registers-cb16-3"><a href="#02-bits-registers-cb16-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
@@ -1260,7 +1261,7 @@ pin 2 = 1, pin 3 = 0</code></pre>
 <p><strong>Polling:</strong> у циклі питаємо «є щось?». Просто, але можна пропустити коротку подію. <strong>Interrupt:</strong> залізо повідомляє саме. Реакція швидка, процесор може спати, але код складніший. Це як опитувати сервер кожні 5 секунд або отримати push.</p>
 <h2 id="03-microcontroller-кінцевий-автомат">Кінцевий автомат</h2>
 <p><strong>State machine</strong> замінює послідовність з <code>delay</code>. Є поточний стан, і щоразу ми перевіряємо, чи час переходити. У Swift це <code>enum State</code> і <code>switch</code>.</p>
-<p>Програма <a href="code/c/12_state_machine.c"><code>code/c/12_state_machine.c</code></a>: світлофор, який не блокує цикл.</p>
+<p>Програма <a href="../code/c/12_state_machine.c"><code>code/c/12_state_machine.c</code></a>: світлофор, який не блокує цикл.</p>
 <div class="sourceCode" id="03-microcontroller-cb6"><pre class="sourceCode c"><code class="sourceCode c"><span id="03-microcontroller-cb6-1"><a href="#03-microcontroller-cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Кінцевий автомат і неблокувальний цикл: світлофор без delay</span></span>
 <span id="03-microcontroller-cb6-2"><a href="#03-microcontroller-cb6-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdint.h&gt;</span></span>
 <span id="03-microcontroller-cb6-3"><a href="#03-microcontroller-cb6-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
@@ -1473,7 +1474,7 @@ pin 2 = 1, pin 3 = 0</code></pre>
 <hr />
 <h2 id="04-practice-esp32-проєкт-01-світлодіод">Проєкт 01. Світлодіод</h2>
 <p><img src="images/11-led-schematic.png" alt="Схема світлодіода" /></p>
-<p>Код: <a href="code/esp32/01_blink/sketch.ino"><code>code/esp32/01_blink</code></a></p>
+<p>Код: <a href="../code/esp32/01_blink/sketch.ino"><code>code/esp32/01_blink</code></a></p>
 <div class="sourceCode" id="04-practice-esp32-cb2"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="04-practice-esp32-cb2-1"><a href="#04-practice-esp32-cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Світлодіод без delay</span></span>
 <span id="04-practice-esp32-cb2-2"><a href="#04-practice-esp32-cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> LED <span class="op">=</span> <span class="dv">26</span><span class="op">;</span></span>
 <span id="04-practice-esp32-cb2-3"><a href="#04-practice-esp32-cb2-3" aria-hidden="true" tabindex="-1"></a><span class="dt">unsigned</span> <span class="dt">long</span> last <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
@@ -1497,7 +1498,7 @@ pin 2 = 1, pin 3 = 0</code></pre>
 </ul>
 <h2 id="04-practice-esp32-проєкт-02-два-світлодіоди-з-різним-ритмом">Проєкт 02. Два світлодіоди з різним ритмом</h2>
 <p>З <code>delay</code> це зробити незручно, а з <code>millis()</code> просто. Кожен світлодіод це окремий об'єкт, який сам знає, коли перемкнутися.</p>
-<p>Код: <a href="code/esp32/02_two_leds/sketch.ino"><code>code/esp32/02_two_leds</code></a></p>
+<p>Код: <a href="../code/esp32/02_two_leds/sketch.ino"><code>code/esp32/02_two_leds</code></a></p>
 <div class="sourceCode" id="04-practice-esp32-cb3"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="04-practice-esp32-cb3-1"><a href="#04-practice-esp32-cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Два світлодіоди з різними інтервалами: &quot;багатозадачність&quot; без RTOS</span></span>
 <span id="04-practice-esp32-cb3-2"><a href="#04-practice-esp32-cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">struct</span> Blinker <span class="op">{</span></span>
 <span id="04-practice-esp32-cb3-3"><a href="#04-practice-esp32-cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> pin<span class="op">;</span></span>
@@ -1540,7 +1541,7 @@ pin 2 = 1, pin 3 = 0</code></pre>
 <p>Без резистора відпущена ніжка «висить у повітрі» (<strong>floating</strong>) і читає випадкові 0 та 1. <strong>Pull-up</strong> тримає на ній одиницю. Тому логіка перевернута: <strong>натиснуто означає LOW</strong>.</p>
 <p><img src="images/13-debounce.png" alt="Брязкіт" /></p>
 <p>Механічні контакти кілька мілісекунд стрибають. Програма бачить кілька натискань замість одного. Захист від цього називається <strong>debounce</strong>. Це те саме, що <code>debounce</code> у Combine, яким ти чекаєш паузи в полі пошуку: дочекалися 20 мс тиші й лише тоді дивимося, чи кнопка справді натиснута.</p>
-<p>Код: <a href="code/esp32/03_button_interrupt/sketch.ino"><code>code/esp32/03_button_interrupt</code></a></p>
+<p>Код: <a href="../code/esp32/03_button_interrupt/sketch.ino"><code>code/esp32/03_button_interrupt</code></a></p>
 <div class="sourceCode" id="04-practice-esp32-cb4"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="04-practice-esp32-cb4-1"><a href="#04-practice-esp32-cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Кнопка з перериванням і захистом від брязкоту</span></span>
 <span id="04-practice-esp32-cb4-2"><a href="#04-practice-esp32-cb4-2" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> LED <span class="op">=</span> <span class="dv">26</span><span class="op">;</span></span>
 <span id="04-practice-esp32-cb4-3"><a href="#04-practice-esp32-cb4-3" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> BTN <span class="op">=</span> <span class="dv">27</span><span class="op">;</span></span>
@@ -1610,7 +1611,7 @@ pin 2 = 1, pin 3 = 0</code></pre>
 </ul>
 <h2 id="04-practice-esp32-проєкт-04-ручка-керує-яскравістю">Проєкт 04. Ручка керує яскравістю</h2>
 <p>Потенціометр (як ручка гучності) ділить напругу. ADC вимірює її, PWM задає яскравість.</p>
-<p>Код: <a href="code/esp32/04_adc_pwm/sketch.ino"><code>code/esp32/04_adc_pwm</code></a></p>
+<p>Код: <a href="../code/esp32/04_adc_pwm/sketch.ino"><code>code/esp32/04_adc_pwm</code></a></p>
 <div class="sourceCode" id="04-practice-esp32-cb5"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="04-practice-esp32-cb5-1"><a href="#04-practice-esp32-cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Потенціометр керує яскравістю: ADC на вході, PWM на виході</span></span>
 <span id="04-practice-esp32-cb5-2"><a href="#04-practice-esp32-cb5-2" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> LED <span class="op">=</span> <span class="dv">26</span><span class="op">;</span></span>
 <span id="04-practice-esp32-cb5-3"><a href="#04-practice-esp32-cb5-3" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> POT <span class="op">=</span> <span class="dv">34</span><span class="op">;</span>                   <span class="co">// ця ніжка вміє лише вхід</span></span>
@@ -1641,7 +1642,7 @@ pin 2 = 1, pin 3 = 0</code></pre>
 <h2 id="04-practice-esp32-проєкт-05-хто-є-на-шині-i2c">Проєкт 05. Хто є на шині I2C</h2>
 <p><img src="images/26-mpu6050-wiring.png" alt="Підключення MPU6050" /></p>
 <p><strong>MPU6050</strong> це акселерометр, гіроскоп і термометр. Дані, які дає <code>CMMotionManager</code>, приходять з подібного датчика.</p>
-<p>Код: <a href="code/esp32/05_i2c_scanner/sketch.ino"><code>code/esp32/05_i2c_scanner</code></a></p>
+<p>Код: <a href="../code/esp32/05_i2c_scanner/sketch.ino"><code>code/esp32/05_i2c_scanner</code></a></p>
 <div class="sourceCode" id="04-practice-esp32-cb6"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="04-practice-esp32-cb6-1"><a href="#04-practice-esp32-cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Хто є на шині I2C?</span></span>
 <span id="04-practice-esp32-cb6-2"><a href="#04-practice-esp32-cb6-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;Wire.h&gt;</span></span>
 <span id="04-practice-esp32-cb6-3"><a href="#04-practice-esp32-cb6-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1696,7 +1697,7 @@ pin 2 = 1, pin 3 = 0</code></pre>
 </tbody>
 </table>
 <p><img src="images/19-i2c-transaction.png" alt="Обмін I2C" /></p>
-<p>Код: <a href="code/esp32/06_mpu6050/sketch.ino"><code>code/esp32/06_mpu6050</code></a></p>
+<p>Код: <a href="../code/esp32/06_mpu6050/sketch.ino"><code>code/esp32/06_mpu6050</code></a></p>
 <div class="sourceCode" id="04-practice-esp32-cb7"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="04-practice-esp32-cb7-1"><a href="#04-practice-esp32-cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Драйвер датчика без бібліотек: лише datasheet і регістри</span></span>
 <span id="04-practice-esp32-cb7-2"><a href="#04-practice-esp32-cb7-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;Wire.h&gt;</span></span>
 <span id="04-practice-esp32-cb7-3"><a href="#04-practice-esp32-cb7-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1760,7 +1761,7 @@ pin 2 = 1, pin 3 = 0</code></pre>
 </ul>
 <h2 id="04-practice-esp32-проєкт-07-команди-через-uart">Проєкт 07. Команди через UART</h2>
 <p>Пристрій приймає текстові команди. Так налагоджують більшість прошивок, і так само керують модемами (AT-команди).</p>
-<p>Код: <a href="code/esp32/07_serial_commands/sketch.ino"><code>code/esp32/07_serial_commands</code></a></p>
+<p>Код: <a href="../code/esp32/07_serial_commands/sketch.ino"><code>code/esp32/07_serial_commands</code></a></p>
 <div class="sourceCode" id="04-practice-esp32-cb8"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="04-practice-esp32-cb8-1"><a href="#04-practice-esp32-cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Команди через UART: набери в Serial Monitor &quot;on&quot;, &quot;off&quot;, &quot;blink 200&quot;</span></span>
 <span id="04-practice-esp32-cb8-2"><a href="#04-practice-esp32-cb8-2" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> LED <span class="op">=</span> <span class="dv">26</span><span class="op">;</span></span>
 <span id="04-practice-esp32-cb8-3"><a href="#04-practice-esp32-cb8-3" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">size_t</span> MAX_LINE <span class="op">=</span> <span class="dv">32</span><span class="op">;</span></span>
@@ -1942,7 +1943,7 @@ pin 2 = 1, pin 3 = 0</code></pre>
 <h3 id="05-interfaces-розбір-по-одному-байту">Розбір по одному байту</h3>
 <p><img src="images/22-parser-states.png" alt="Автомат" /></p>
 <p>Байти приходять по одному, тому парсер пам'ятає, на чому зупинився. У Swift це був би <code>enum State</code> з associated values, а тут <code>enum</code> і <code>struct</code>.</p>
-<p>Програма <a href="code/c/10_packet_parser.c"><code>code/c/10_packet_parser.c</code></a>:</p>
+<p>Програма <a href="../code/c/10_packet_parser.c"><code>code/c/10_packet_parser.c</code></a>:</p>
 <div class="sourceCode" id="05-interfaces-cb2"><pre class="sourceCode c"><code class="sourceCode c"><span id="05-interfaces-cb2-1"><a href="#05-interfaces-cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Розбір пакета [0xAA][len][data...][xor] по одному байту</span></span>
 <span id="05-interfaces-cb2-2"><a href="#05-interfaces-cb2-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdbool.h&gt;</span></span>
 <span id="05-interfaces-cb2-3"><a href="#05-interfaces-cb2-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdint.h&gt;</span></span>
@@ -2015,14 +2016,14 @@ packet, 1 bytes: 42</code></pre>
 <p><strong>Чого тут бракує в реальному пристрої:</strong> тайм-ауту. Якщо пакет обірвався посередині, через кілька мілісекунд треба повернутися до <code>WAIT_START</code>.</p>
 <h2 id="05-interfaces-56-контрольна-сума-і-crc">5.6. Контрольна сума і CRC</h2>
 <p>Проста сума або XOR не помітить переставлених байтів. <strong>CRC</strong> залежить від порядку й ловить значно більше помилок.</p>
-<p>Програма <a href="code/c/11_crc8.c"><code>code/c/11_crc8.c</code></a> рахує обидві для <code>01 02 03</code> і <code>02 01 03</code>:</p>
+<p>Програма <a href="../code/c/11_crc8.c"><code>code/c/11_crc8.c</code></a> рахує обидві для <code>01 02 03</code> і <code>02 01 03</code>:</p>
 <pre class="text"><code>xor: 00 and 00
 crc: 48 and CA</code></pre>
 <p>XOR однаковий, тобто помилку пропущено. CRC різна. CRC <strong>виявляє випадкові помилки</strong>, але не захищає від зловмисника. Для захисту потрібен HMAC або підпис, як у CryptoKit.</p>
 <h2 id="05-interfaces-57-кільцевий-буфер">5.7. Кільцевий буфер</h2>
 <p>Байти приходять у перериванні швидко й нерівномірно, а <code>loop()</code> забирає їх, коли встигає. Між ними ставлять чергу фіксованого розміру.</p>
 <p><img src="images/23-ring-buffer.png" alt="Кільцевий буфер" /></p>
-<p>Програма <a href="code/c/09_ring_buffer.c"><code>code/c/09_ring_buffer.c</code></a>:</p>
+<p>Програма <a href="../code/c/09_ring_buffer.c"><code>code/c/09_ring_buffer.c</code></a>:</p>
 <div class="sourceCode" id="05-interfaces-cb5"><pre class="sourceCode c"><code class="sourceCode c"><span id="05-interfaces-cb5-1"><a href="#05-interfaces-cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Кільцевий буфер: переривання кладе байти, головний цикл забирає</span></span>
 <span id="05-interfaces-cb5-2"><a href="#05-interfaces-cb5-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdbool.h&gt;</span></span>
 <span id="05-interfaces-cb5-3"><a href="#05-interfaces-cb5-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdint.h&gt;</span></span>
@@ -2433,7 +2434,7 @@ A B C D E F G</code></pre>
 </table>
 <p><code>weak.lock()</code> це <code>guard let self</code>: отримати сильне посилання або порожнє.</p>
 <p>Retain cycle у C++ теж буває: два <code>shared_ptr</code> один на одного дають витік.</p>
-<p>Програма <a href="code/cpp/01_raii.cpp"><code>code/cpp/01_raii.cpp</code></a>:</p>
+<p>Програма <a href="../code/cpp/01_raii.cpp"><code>code/cpp/01_raii.cpp</code></a>:</p>
 <div class="sourceCode" id="07-cpp-cb2"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="07-cpp-cb2-1"><a href="#07-cpp-cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// RAII: ресурс живе рівно стільки, скільки об&#39;єкт</span></span>
 <span id="07-cpp-cb2-2"><a href="#07-cpp-cb2-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;cstdio&gt;</span></span>
 <span id="07-cpp-cb2-3"><a href="#07-cpp-cb2-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;memory&gt;</span></span>
@@ -2495,7 +2496,7 @@ weak is expired</code></pre>
 <p><strong><code>std::move</code></strong> передає власність. Після цього старий вказівник порожній. У Swift схоже працює <code>consume</code>.</p>
 <h2 id="07-cpp-virtual">virtual</h2>
 <p>Без <code>virtual</code> C++ вибирає метод за <strong>типом змінної</strong>, а з <code>virtual</code> за <strong>справжнім типом об'єкта</strong>. У Swift методи класів поводяться як <code>virtual</code>.</p>
-<p>Програма <a href="code/cpp/02_virtual.cpp"><code>code/cpp/02_virtual.cpp</code></a>:</p>
+<p>Програма <a href="../code/cpp/02_virtual.cpp"><code>code/cpp/02_virtual.cpp</code></a>:</p>
 <div class="sourceCode" id="07-cpp-cb4"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="07-cpp-cb4-1"><a href="#07-cpp-cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Інтерфейс датчика: аналог protocol у Swift</span></span>
 <span id="07-cpp-cb4-2"><a href="#07-cpp-cb4-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;cstdio&gt;</span></span>
 <span id="07-cpp-cb4-3"><a href="#07-cpp-cb4-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;memory&gt;</span></span>
@@ -2565,7 +2566,7 @@ battery: 3.7</code></pre>
 <p><strong>Можна, майже безкоштовно:</strong> класи, RAII, шаблони, <code>constexpr</code>, <code>enum class</code>, <code>std::array</code>.</p>
 <p><strong>Обережно:</strong> <code>virtual</code> (трохи пам'яті на таблицю методів), шаблони для багатьох типів (росте Flash).</p>
 <p><strong>Часто вимикають:</strong> винятки, RTTI, <code>new</code> після старту, <code>std::string</code> і <code>std::vector</code>, бо вони беруть пам'ять з купи.</p>
-<p>Програма <a href="code/cpp/03_embedded_style.cpp"><code>code/cpp/03_embedded_style.cpp</code></a>: буфер, розмір якого відомий під час збирання, і перевірка, яку робить компілятор.</p>
+<p>Програма <a href="../code/cpp/03_embedded_style.cpp"><code>code/cpp/03_embedded_style.cpp</code></a>: буфер, розмір якого відомий під час збирання, і перевірка, яку робить компілятор.</p>
 <div class="sourceCode" id="07-cpp-cb6"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="07-cpp-cb6-1"><a href="#07-cpp-cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">// C++ для мікроконтролера: без купи, розмір відомий на етапі компіляції</span></span>
 <span id="07-cpp-cb6-2"><a href="#07-cpp-cb6-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;array&gt;</span></span>
 <span id="07-cpp-cb6-3"><a href="#07-cpp-cb6-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;cstddef&gt;</span></span>

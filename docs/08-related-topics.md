@@ -105,4 +105,4 @@ gcc -DFW_VERSION="\"$(git describe --always --dirty)\"" ...
 ```
 
 ---
-[Назад](07-cpp.md) · [Зміст](README.md) · Далі: [9. Запитання для самоперевірки](09-questions.md)
+[Назад](07-cpp.md) · [Зміст](../README.md) · Далі: [9. Запитання для самоперевірки](09-questions.md)

@@ -50,7 +50,7 @@ Port b = a;      // КОПІЯ об'єкта, а не друге посилан�
 
 Retain cycle у C++ теж буває: два `shared_ptr` один на одного дають витік.
 
-Програма [`code/cpp/01_raii.cpp`](code/cpp/01_raii.cpp):
+Програма [`code/cpp/01_raii.cpp`](../code/cpp/01_raii.cpp):
 
 ```cpp
 // RAII: ресурс живе рівно стільки, скільки об'єкт
@@ -122,7 +122,7 @@ weak is expired
 
 Без `virtual` C++ вибирає метод за **типом змінної**, а з `virtual` за **справжнім типом об'єкта**. У Swift методи класів поводяться як `virtual`.
 
-Програма [`code/cpp/02_virtual.cpp`](code/cpp/02_virtual.cpp):
+Програма [`code/cpp/02_virtual.cpp`](../code/cpp/02_virtual.cpp):
 
 ```cpp
 // Інтерфейс датчика: аналог protocol у Swift
@@ -186,7 +186,7 @@ battery: 3.7
 
 **Часто вимикають:** винятки, RTTI, `new` після старту, `std::string` і `std::vector`, бо вони беруть пам'ять з купи.
 
-Програма [`code/cpp/03_embedded_style.cpp`](code/cpp/03_embedded_style.cpp): буфер, розмір якого відомий під час збирання, і перевірка, яку робить компілятор.
+Програма [`code/cpp/03_embedded_style.cpp`](../code/cpp/03_embedded_style.cpp): буфер, розмір якого відомий під час збирання, і перевірка, яку робить компілятор.
 
 ```cpp
 // C++ для мікроконтролера: без купи, розмір відомий на етапі компіляції
@@ -285,4 +285,4 @@ first = 10;
 [Відповіді](10-answers.md#розділ-7)
 
 ---
-[Назад](06-electronics.md) · [Зміст](README.md) · Далі: [8. Суміжні теми](08-related-topics.md)
+[Назад](06-electronics.md) · [Зміст](../README.md) · Далі: [8. Суміжні теми](08-related-topics.md)

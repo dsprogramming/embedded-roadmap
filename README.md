@@ -7,10 +7,10 @@
 [![Checks](https://github.com/dsprogramming/embedded-roadmap/actions/workflows/checks.yml/badge.svg)](https://github.com/dsprogramming/embedded-roadmap/actions/workflows/checks.yml)
 [![Language](https://img.shields.io/badge/language-%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%B0-FFD500?labelColor=0057B7)](README.md)
 [![Chapters](https://img.shields.io/badge/chapters-10-1575F9)](#-розділи)
-[![Diagrams](https://img.shields.io/badge/diagrams-29-7B5EA7)](images/)
+[![Diagrams](https://img.shields.io/badge/diagrams-29-7B5EA7)](docs/images/)
 [![Examples](https://img.shields.io/badge/examples-22-2EA44F)](code/)
-[![Self-check](https://img.shields.io/badge/self--check-40%20questions-orange)](09-questions.md)
-[![Status](https://img.shields.io/badge/status-work%20in%20progress-F59E0B)](ROADMAP.md)
+[![Self-check](https://img.shields.io/badge/self--check-40%20questions-orange)](docs/09-questions.md)
+[![Status](https://img.shields.io/badge/status-work%20in%20progress-F59E0B)](docs/ROADMAP.md)
 [![License](https://img.shields.io/badge/license-noncommercial-black)](LICENSE)
 
 </div>
@@ -20,12 +20,12 @@
 Кожна тема пояснена через знайоме iOS-розробнику: Swift, Objective-C, UIKit, GCD.
 Де доречно, є аналогії з асемблером x86 і MS-DOS.
 
-Усі розділи також зібрані в одну [HTML-сторінку для браузера](Embedded_Roadmap.html) — зручно читати офлайн.
+Усі розділи також зібрані в одну [HTML-сторінку для браузера](docs/Embedded_Roadmap.html) — зручно читати офлайн.
 Джерело істини — Markdown-розділи.
 
 > [!TIP]
 > **🌱 Живий посібник.** Розділи уточнюються, отримують нові приклади, схеми й завдання; посібник не вважається завершеним.
-> Що й де планується розширити — у [дорожній карті](ROADMAP.md). Щоб стежити за змінами, додай репозиторій у Watch або Star.
+> Що й де планується розширити — у [дорожній карті](docs/ROADMAP.md). Щоб стежити за змінами, додай репозиторій у Watch або Star.
 
 ---
 
@@ -75,17 +75,17 @@
 
 | № | Розділ | Про що |
 |---|---|---|
-| 1 | [Пам'ять і вказівники](01-memory-pointers.md) | Стек і купа, вказівники, масиви, рядки, `static`/`const`/`extern`, структури, callback |
-| 2 | [Біти, числа, регістри](02-bits-registers.md) | Типи фіксованого розміру, hex, бітові операції, endianness, регістри периферії, `volatile` |
-| 3 | [Мікроконтролер зсередини](03-microcontroller.md) | Популярні MCU, периферія, головний цикл, переривання, кінцевий автомат, super loop і RTOS |
-| 4 | [Практика: ESP32 у браузері](04-practice-esp32.md) | Сім проєктів у Wokwi: від мигання світлодіодом до драйвера MPU6050 і команд через UART |
-| 5 | [Інтерфейси та протоколи](05-interfaces.md) | UART, I2C, SPI, CAN, формат пакета, CRC, кільцевий буфер |
-| 6 | [Електроніка, схеми, datasheet](06-electronics.md) | Базові схеми, pull-up/pull-down, вимірювання, паяння, пошук несправностей |
-| 7 | [C++ через ARC](07-cpp.md) | RAII, розумні вказівники, `virtual`, посилання, C++ в embedded, `extern "C"` |
-| 8 | [Суміжні теми: радіо, захист коду, Linux, OpenCV](08-related-topics.md) | Огляд суміжних напрямків і містків з iOS |
-| 9 | [40 запитань для самоперевірки](09-questions.md) | Короткі запитання з відповідями за темами C, бітів, мікроконтролера, інтерфейсів, електроніки й суміжних тем |
-| 10 | [Відповіді до завдань](10-answers.md) | Розв'язки й пояснення до завдань |
-| | [Словник термінів](glossary.md) | Короткі означення з посиланнями на розділи |
+| 1 | [Пам'ять і вказівники](docs/01-memory-pointers.md) | Стек і купа, вказівники, масиви, рядки, `static`/`const`/`extern`, структури, callback |
+| 2 | [Біти, числа, регістри](docs/02-bits-registers.md) | Типи фіксованого розміру, hex, бітові операції, endianness, регістри периферії, `volatile` |
+| 3 | [Мікроконтролер зсередини](docs/03-microcontroller.md) | Популярні MCU, периферія, головний цикл, переривання, кінцевий автомат, super loop і RTOS |
+| 4 | [Практика: ESP32 у браузері](docs/04-practice-esp32.md) | Сім проєктів у Wokwi: від мигання світлодіодом до драйвера MPU6050 і команд через UART |
+| 5 | [Інтерфейси та протоколи](docs/05-interfaces.md) | UART, I2C, SPI, CAN, формат пакета, CRC, кільцевий буфер |
+| 6 | [Електроніка, схеми, datasheet](docs/06-electronics.md) | Базові схеми, pull-up/pull-down, вимірювання, паяння, пошук несправностей |
+| 7 | [C++ через ARC](docs/07-cpp.md) | RAII, розумні вказівники, `virtual`, посилання, C++ в embedded, `extern "C"` |
+| 8 | [Суміжні теми: радіо, захист коду, Linux, OpenCV](docs/08-related-topics.md) | Огляд суміжних напрямків і містків з iOS |
+| 9 | [40 запитань для самоперевірки](docs/09-questions.md) | Короткі запитання з відповідями за темами C, бітів, мікроконтролера, інтерфейсів, електроніки й суміжних тем |
+| 10 | [Відповіді до завдань](docs/10-answers.md) | Розв'язки й пояснення до завдань |
+| | [Словник термінів](docs/glossary.md) | Короткі означення з посиланнями на розділи |
 
 ---
 
@@ -94,10 +94,10 @@
 Посібник побудований як послідовність, але його не обов'язково читати від першого до останнього.
 Обери точку входу за своїм досвідом:
 
-- **Якщо ти iOS-розробник і хочеш пройти шлях від основ:** [пам'ять і вказівники](01-memory-pointers.md), [біти й регістри](02-bits-registers.md), [мікроконтролер зсередини](03-microcontroller.md), [практика на ESP32](04-practice-esp32.md). Далі — інтерфейси, електроніка й C++.
-- **Якщо ти вже знаєш C:** почни з [мікроконтролера](03-microcontroller.md), [інтерфейсів](05-interfaces.md) та [електроніки](06-electronics.md), а потім перевір себе на [40 запитаннях](09-questions.md).
-- **Якщо тебе цікавить практика:** відкривай [ESP32 у браузері](04-practice-esp32.md) і проходь проєкти по одному.
-- **Якщо хочеш освіжити окрему тему:** [зміст](#-зміст) і [словник](glossary.md) допоможуть знайти потрібне.
+- **Якщо ти iOS-розробник і хочеш пройти шлях від основ:** [пам'ять і вказівники](docs/01-memory-pointers.md), [біти й регістри](docs/02-bits-registers.md), [мікроконтролер зсередини](docs/03-microcontroller.md), [практика на ESP32](docs/04-practice-esp32.md). Далі — інтерфейси, електроніка й C++.
+- **Якщо ти вже знаєш C:** почни з [мікроконтролера](docs/03-microcontroller.md), [інтерфейсів](docs/05-interfaces.md) та [електроніки](docs/06-electronics.md), а потім перевір себе на [40 запитаннях](docs/09-questions.md).
+- **Якщо тебе цікавить практика:** відкривай [ESP32 у браузері](docs/04-practice-esp32.md) і проходь проєкти по одному.
+- **Якщо хочеш освіжити окрему тему:** [зміст](#-зміст) і [словник](docs/glossary.md) допоможуть знайти потрібне.
 
 ---
 
@@ -117,7 +117,7 @@ clang++ -std=c++17 -Wall -Wextra 01_raii.cpp -o demo && ./demo
 Він одразу покаже вихід за межі масиву.
 
 **ESP32.** Відкрий [wokwi.com](https://wokwi.com) і створи проєкт ESP32, або візьми готовий із [`code/esp32`](code/esp32).
-Покроково — у [розділі 4](04-practice-esp32.md).
+Покроково — у [розділі 4](docs/04-practice-esp32.md).
 
 **Як читати тему, щоб вона запам'яталася:**
 
@@ -142,7 +142,7 @@ clang++ -std=c++17 -Wall -Wextra 01_raii.cpp -o demo && ./demo
 - оновлення HTML-версії разом із розділами.
 
 Це напрямок розвитку, а не фіксований графік.
-Детально, з розподілом за розділами — у [ROADMAP.md](ROADMAP.md).
+Детально, з розподілом за розділами — у [ROADMAP.md](docs/ROADMAP.md).
 
 ---
 
@@ -151,16 +151,17 @@ clang++ -std=c++17 -Wall -Wextra 01_raii.cpp -o demo && ./demo
 ```text
 embedded-roadmap/
 ├── README.md
-├── ROADMAP.md
 ├── LICENSE
-├── Embedded_Roadmap.html
-├── 01-memory-pointers.md ... 10-answers.md
-├── glossary.md
+├── docs/
+│   ├── 01-memory-pointers.md ... 10-answers.md
+│   ├── glossary.md
+│   ├── ROADMAP.md
+│   ├── Embedded_Roadmap.html
+│   └── images/                 29 схем
 ├── code/
 │   ├── c/                  12 програм
 │   ├── cpp/                3 програми
 │   └── esp32/              7 проєктів для Wokwi
-├── images/                 29 схем
 ├── ci/
 │   └── check_links.py      перевірка посилань і якорів
 └── .github/workflows/checks.yml

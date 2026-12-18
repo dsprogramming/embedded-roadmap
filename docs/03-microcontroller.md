@@ -134,7 +134,7 @@ while (1) {
 
 **State machine** замінює послідовність з `delay`. Є поточний стан, і щоразу ми перевіряємо, чи час переходити. У Swift це `enum State` і `switch`.
 
-Програма [`code/c/12_state_machine.c`](code/c/12_state_machine.c): світлофор, який не блокує цикл.
+Програма [`code/c/12_state_machine.c`](../code/c/12_state_machine.c): світлофор, який не блокує цикл.
 
 ```c
 // Кінцевий автомат і неблокувальний цикл: світлофор без delay
@@ -247,4 +247,4 @@ void isr(void) {
 [Відповіді](10-answers.md#розділ-3)
 
 ---
-[Назад](02-bits-registers.md) · [Зміст](README.md) · Далі: [4. Практика: ESP32 у браузері](04-practice-esp32.md)
+[Назад](02-bits-registers.md) · [Зміст](../README.md) · Далі: [4. Практика: ESP32 у браузері](04-practice-esp32.md)

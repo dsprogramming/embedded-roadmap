@@ -50,4 +50,4 @@
 
 ---
 
-[Повернутися до README](README.md)
+[Повернутися до README](../README.md)

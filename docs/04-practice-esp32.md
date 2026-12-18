@@ -34,7 +34,7 @@ void loop()  { }   // знову й знову, як RunLoop
 
 ![Схема світлодіода](images/11-led-schematic.png)
 
-Код: [`code/esp32/01_blink`](code/esp32/01_blink/sketch.ino)
+Код: [`code/esp32/01_blink`](../code/esp32/01_blink/sketch.ino)
 
 ```cpp
 // Світлодіод без delay
@@ -63,7 +63,7 @@ void loop() {
 
 З `delay` це зробити незручно, а з `millis()` просто. Кожен світлодіод це окремий об'єкт, який сам знає, коли перемкнутися.
 
-Код: [`code/esp32/02_two_leds`](code/esp32/02_two_leds/sketch.ino)
+Код: [`code/esp32/02_two_leds`](../code/esp32/02_two_leds/sketch.ino)
 
 ```cpp
 // Два світлодіоди з різними інтервалами: "багатозадачність" без RTOS
@@ -115,7 +115,7 @@ void loop() {
 
 Механічні контакти кілька мілісекунд стрибають. Програма бачить кілька натискань замість одного. Захист від цього називається **debounce**. Це те саме, що `debounce` у Combine, яким ти чекаєш паузи в полі пошуку: дочекалися 20 мс тиші й лише тоді дивимося, чи кнопка справді натиснута.
 
-Код: [`code/esp32/03_button_interrupt`](code/esp32/03_button_interrupt/sketch.ino)
+Код: [`code/esp32/03_button_interrupt`](../code/esp32/03_button_interrupt/sketch.ino)
 
 ```cpp
 // Кнопка з перериванням і захистом від брязкоту
@@ -171,7 +171,7 @@ void loop() {
 
 Потенціометр (як ручка гучності) ділить напругу. ADC вимірює її, PWM задає яскравість.
 
-Код: [`code/esp32/04_adc_pwm`](code/esp32/04_adc_pwm/sketch.ino)
+Код: [`code/esp32/04_adc_pwm`](../code/esp32/04_adc_pwm/sketch.ino)
 
 ```cpp
 // Потенціометр керує яскравістю: ADC на вході, PWM на виході
@@ -209,7 +209,7 @@ void loop() {
 
 **MPU6050** це акселерометр, гіроскоп і термометр. Дані, які дає `CMMotionManager`, приходять з подібного датчика.
 
-Код: [`code/esp32/05_i2c_scanner`](code/esp32/05_i2c_scanner/sketch.ino)
+Код: [`code/esp32/05_i2c_scanner`](../code/esp32/05_i2c_scanner/sketch.ino)
 
 ```cpp
 // Хто є на шині I2C?
@@ -252,7 +252,7 @@ void loop() {}
 
 ![Обмін I2C](images/19-i2c-transaction.png)
 
-Код: [`code/esp32/06_mpu6050`](code/esp32/06_mpu6050/sketch.ino)
+Код: [`code/esp32/06_mpu6050`](../code/esp32/06_mpu6050/sketch.ino)
 
 ```cpp
 // Драйвер датчика без бібліотек: лише datasheet і регістри
@@ -323,7 +323,7 @@ void loop() {
 
 Пристрій приймає текстові команди. Так налагоджують більшість прошивок, і так само керують модемами (AT-команди).
 
-Код: [`code/esp32/07_serial_commands`](code/esp32/07_serial_commands/sketch.ino)
+Код: [`code/esp32/07_serial_commands`](../code/esp32/07_serial_commands/sketch.ino)
 
 ```cpp
 // Команди через UART: набери в Serial Monitor "on", "off", "blink 200"
@@ -394,4 +394,4 @@ void loop() {
 Симулятор добре перевіряє логіку, але не покаже поганої пайки, завад і просідання живлення.
 
 ---
-[Назад](03-microcontroller.md) · [Зміст](README.md) · Далі: [5. Інтерфейси та протоколи](05-interfaces.md)
+[Назад](03-microcontroller.md) · [Зміст](../README.md) · Далі: [5. Інтерфейси та протоколи](05-interfaces.md)

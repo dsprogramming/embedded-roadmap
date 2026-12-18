@@ -148,4 +148,4 @@ writeReg(0x6B, value);         // write
 [Відповіді](10-answers.md#розділ-6)
 
 ---
-[Назад](05-interfaces.md) · [Зміст](README.md) · Далі: [7. C++ через ARC](07-cpp.md)
+[Назад](05-interfaces.md) · [Зміст](../README.md) · Далі: [7. C++ через ARC](07-cpp.md)

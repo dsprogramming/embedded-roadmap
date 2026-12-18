@@ -88,7 +88,7 @@ C завжди передає **копію**. Щоб функція змінил
 
 **Аналогія з Objective-C:** `NSError **error` це вказівник на вказівник. Метод записує туди адресу створеної помилки.
 
-Повна програма [`code/c/01_pointers.c`](code/c/01_pointers.c):
+Повна програма [`code/c/01_pointers.c`](../code/c/01_pointers.c):
 
 ```c
 // Вказівники: адреса, розіменування, зміна змінної через функцію
@@ -168,7 +168,7 @@ void print_all(int items[]) {
 
 Друга пастка: вихід за межі. Swift зупинить програму з `Index out of range`. C мовчки запише в чужу пам'ять.
 
-Програма [`code/c/02_arrays.c`](code/c/02_arrays.c):
+Програма [`code/c/02_arrays.c`](../code/c/02_arrays.c):
 
 ```c
 // Масиви: арифметика вказівників, довжина, перевертання буфера
@@ -249,7 +249,7 @@ snprintf(text, sizeof(text), "t=%d", temperature);   // ніколи не вий
 | `const` | `const int *p` | через `p` не можна змінити дані | передати `let` |
 | `extern` | `extern int total;` | змінна є, але в іншому файлі | не потрібно |
 
-Програма [`code/c/03_memory.c`](code/c/03_memory.c):
+Програма [`code/c/03_memory.c`](../code/c/03_memory.c):
 
 ```c
 // static, стек, купа: хто скільки живе
@@ -309,7 +309,7 @@ MemoryLayout<Wasteful>.stride   // 12, стільки займає елемен�
 
 **Чому це важливо:** якщо надіслати структуру байтами через UART, порожні байти теж підуть у лінію, а на іншому пристрої розкладка може бути іншою. Тому поля пакують по одному.
 
-Програма [`code/c/04_struct.c`](code/c/04_struct.c) виведе:
+Програма [`code/c/04_struct.c`](../code/c/04_struct.c) виведе:
 
 ```text
 Wasteful: 12 bytes
@@ -328,7 +328,7 @@ Closures у C немає. Є вказівник на функцію, а «зах
 
 **Аналогія з iOS:** у Core Foundation callback теж отримує `void *info`.
 
-Програма [`code/c/05_callback.c`](code/c/05_callback.c):
+Програма [`code/c/05_callback.c`](../code/c/05_callback.c):
 
 ```c
 // Вказівник на функцію: callback у C
@@ -412,4 +412,4 @@ printf("%d %d %d", a[0], a[1], a[2]);
 [Відповіді](10-answers.md#розділ-1)
 
 ---
-[Зміст](README.md) · Далі: [2. Біти, числа, регістри](02-bits-registers.md)
+[Зміст](../README.md) · Далі: [2. Біти, числа, регістри](02-bits-registers.md)
