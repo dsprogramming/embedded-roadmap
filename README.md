@@ -13,11 +13,13 @@
 [![Status](https://img.shields.io/badge/status-work%20in%20progress-F59E0B)](docs/ROADMAP.md)
 [![License](https://img.shields.io/badge/license-noncommercial-black)](LICENSE)
 
+<!-- site:skip -->
 ## [🌐 Відкрити посібник як сайт](https://dsprogramming.github.io/embedded-roadmap/)
 
 **Усі розділи й великі схеми на одній сторінці — зручно читати з комп'ютера й телефона.**
 
 [![Сайт Embedded Roadmap: меню розділів ліворуч і велика схема пам'яті](site/preview.png)](https://dsprogramming.github.io/embedded-roadmap/)
+<!-- /site:skip -->
 
 </div>
 
@@ -144,8 +146,7 @@ clang++ -std=c++17 -Wall -Wextra 01_raii.cpp -o demo && ./demo
 
 - більше прикладів і завдань до наявних розділів;
 - глибші теми: ARM Cortex-M/STM32, RTOS, завантажувачі й OTA, налагодження, тестування прошивок;
-- більше схем і сценаріїв пошуку несправностей;
-- оновлення HTML-версії разом із розділами.
+- більше схем і сценаріїв пошуку несправностей.
 
 Це напрямок розвитку, а не фіксований графік.
 Детально, з розподілом за розділами — у [ROADMAP.md](docs/ROADMAP.md).
@@ -164,14 +165,16 @@ embedded-roadmap/
 │   ├── ROADMAP.md
 │   ├── Embedded_Roadmap.html
 │   └── images/                 29 схем
-├── site/                   стилі, скрипт і прев'ю сайту
+├── site/                   список розділів, стилі, скрипт і прев'ю сайту
 ├── code/
 │   ├── c/                  12 програм
 │   ├── cpp/                3 програми
 │   └── esp32/              7 проєктів для Wokwi
 ├── ci/
+│   ├── build_guide.py      Markdown-розділи → одна HTML-сторінка
 │   ├── build_site.py       збірка сайту в _site/
-│   └── check_links.py      перевірка посилань і якорів
+│   ├── check_links.py      перевірка посилань і якорів
+│   └── requirements.txt    бібліотеки генератора
 └── .github/workflows/
     ├── checks.yml          перевірки
     └── site.yml            публікація сайту
@@ -190,10 +193,19 @@ python3 ci/check_links.py
 Скрипт використовує лише стандартну бібліотеку Python.
 Той самий скрипт запускається в CI на кожен push і pull request — [workflow](.github/workflows/checks.yml).
 
-Сайт збирається з HTML-версії в папку `_site/` і публікується на GitHub Pages після змін у `main` — [workflow](.github/workflows/site.yml):
+### Як оновлюється сайт
+
+Після push у `main` сайт сам збирається з Markdown-розділів і публікується на GitHub Pages — [workflow](.github/workflows/site.yml).
+Достатньо змінити потрібний `.md`.
+Новий розділ треба ще додати одним рядком у [`site/guide.json`](site/guide.json).
+
+Щоб оновити HTML-сторінку для читання офлайн і зібрати сайт локально в папку `_site/`:
 
 ```bash
-python3 ci/build_site.py
+python3 -m venv .venv
+.venv/bin/pip install -r ci/requirements.txt
+.venv/bin/python ci/build_guide.py
+.venv/bin/python ci/build_site.py
 ```
 
 ---

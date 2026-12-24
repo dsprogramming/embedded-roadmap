@@ -25,6 +25,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent
+IGNORED = {".git", ".venv"}
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 INLINE_CODE = re.compile(r"`[^`\n]*`")
 SCHEME = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
@@ -242,8 +243,8 @@ def main() -> int:
 
     errors: list[str] = []
     anchors_cache: dict[Path, set[str]] = {}
-    markdown_files = sorted(path for path in ROOT.rglob("*.md") if ".git" not in path.parts)
-    html_files = sorted(path for path in ROOT.rglob("*.html") if ".git" not in path.parts)
+    markdown_files = sorted(path for path in ROOT.rglob("*.md") if IGNORED.isdisjoint(path.parts))
+    html_files = sorted(path for path in ROOT.rglob("*.html") if IGNORED.isdisjoint(path.parts))
     total = sum(check_file(path, anchors_cache, errors) for path in markdown_files)
     total += sum(check_html(path, anchors_cache, errors) for path in html_files)
 

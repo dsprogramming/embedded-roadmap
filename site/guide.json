@@ -1,0 +1,18 @@
+{
+  "title": "Embedded Roadmap — C/C++ embedded для iOS-розробника",
+  "description": "Навчальний довідник C/C++ embedded для iOS-розробника: пам'ять, залізо, інтерфейси, електроніка й пошук несправностей.",
+  "chapters": [
+    { "file": "README.md", "menu": "Про посібник" },
+    { "file": "docs/01-memory-pointers.md" },
+    { "file": "docs/02-bits-registers.md" },
+    { "file": "docs/03-microcontroller.md" },
+    { "file": "docs/04-practice-esp32.md" },
+    { "file": "docs/05-interfaces.md" },
+    { "file": "docs/06-electronics.md" },
+    { "file": "docs/07-cpp.md" },
+    { "file": "docs/08-related-topics.md" },
+    { "file": "docs/09-questions.md" },
+    { "file": "docs/10-answers.md" },
+    { "file": "docs/glossary.md" }
+  ]
+}

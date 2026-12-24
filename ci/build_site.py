@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Build the GitHub Pages site from docs/Embedded_Roadmap.html.
+"""Build the GitHub Pages site from the Markdown chapters.
 
-The guide is written to be opened from the repository, so it links to files
+The page comes from ci/build_guide.py, so the site always shows the current
+chapters. The guide is made to be opened from the repository and links to files
 outside docs/ that the site does not have. The build keeps in-page anchors and
 diagrams local, and points every other local link to the file on GitHub. It
 also adds what only the site needs: large diagrams, a link to the repository
@@ -13,7 +14,7 @@ Usage:
   ci/build_site.py            build into _site/
   ci/build_site.py --self-test
 
-The script uses only the Python standard library.
+Install the libraries first: pip install -r ci/requirements.txt
 """
 
 from __future__ import annotations
@@ -25,10 +26,13 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote
 
+from build_guide import OUTPUT as GUIDE
+from build_guide import build_guide
+from check_links import SCHEME
+
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "docs" / "Embedded_Roadmap.html"
 IMAGES = ROOT / "docs" / "images"
-ASSETS = ROOT / "site"
+ASSETS = [ROOT / "site" / name for name in ("site.css", "site.js", "preview.png")]
 OUTPUT = ROOT / "_site"
 
 REPOSITORY_URL = "https://github.com/dsprogramming/embedded-roadmap"
@@ -38,7 +42,6 @@ DESCRIPTION = "Пам'ять, залізо, інтерфейси, електро
 
 TAG = re.compile(r"<[a-zA-Z][^>]*>")
 REFERENCE = re.compile(r'\b(href|src)="([^"]*)"')
-SCHEME = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
 DIAGRAM = re.compile(r'<img src="(images/[^"]+)"([^>]*?)\s*/?>')
 
 HEAD = f"""<link rel="canonical" href="{SITE_URL}">
@@ -62,7 +65,7 @@ def site_reference(value: str, errors: list[str]) -> str:
         return value
 
     raw_path, hash_mark, anchor = value.partition("#")
-    target = (SOURCE.parent / unquote(raw_path)).resolve()
+    target = (GUIDE.parent / unquote(raw_path)).resolve()
     if not target.exists() or not target.is_relative_to(ROOT):
         errors.append(f"missing target {value!r}")
         return value
@@ -99,7 +102,7 @@ def enlarge_diagrams(page: str) -> str:
 
     def wrap(match: re.Match[str]) -> str:
         source, attributes = match.groups()
-        width, height = png_size(SOURCE.parent / source)
+        width, height = png_size(GUIDE.parent / source)
         return (
             f'<a class="diagram" href="{source}">'
             f'<img src="{source}"{attributes} width="{width}" height="{height}" loading="lazy"></a>'
@@ -167,15 +170,16 @@ def main() -> int:
         return self_test()
 
     errors: list[str] = []
-    page = build_page(SOURCE.read_text(encoding="utf-8"), errors)
+    page = build_page(build_guide(), errors)
     if errors:
         for error in errors:
-            print(f"{SOURCE.relative_to(ROOT)}: {error}")
+            print(f"site: {error}")
         return 1
 
     shutil.rmtree(OUTPUT, ignore_errors=True)
-    shutil.copytree(ASSETS, OUTPUT)
     shutil.copytree(IMAGES, OUTPUT / "images")
+    for asset in ASSETS:
+        shutil.copy(asset, OUTPUT)
     (OUTPUT / "index.html").write_text(page, encoding="utf-8")
     print(f"site: built {OUTPUT.relative_to(ROOT)}/ with {page.count('class="diagram"')} diagram(s)")
     return 0

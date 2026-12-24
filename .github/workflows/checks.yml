@@ -30,8 +30,19 @@ jobs:
       - name: Self-test the link checker
         run: python3 ci/check_links.py --self-test
 
-      - name: Self-test the site build
-        run: python3 ci/build_site.py --self-test
+      - name: Install the libraries of the generator
+        run: pip install -r ci/requirements.txt
+
+      - name: Self-test the guide and site builds
+        run: |
+          python3 ci/build_guide.py --self-test
+          python3 ci/build_site.py --self-test
+
+      # Only a warning: the site is built from the chapters, so it is current even when this file is not.
+      - name: Check that the offline HTML page is up to date
+        run: |
+          python3 ci/build_guide.py --check ||
+            echo "::warning file=docs/Embedded_Roadmap.html::Out of date, run python3 ci/build_guide.py and commit the result"
 
       # Built before the link check, so that the check covers the site too.
       - name: Build the site
