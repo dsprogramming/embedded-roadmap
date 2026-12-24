@@ -1,5 +1,5 @@
-# Runs the link check on every push and pull request.
-# Locally the same check runs with: python3 ci/check_links.py
+# Builds the site and runs the link check on every push and pull request.
+# Locally the same checks run with: python3 ci/build_site.py && python3 ci/check_links.py
 name: Checks
 
 on:
@@ -29,6 +29,13 @@ jobs:
 
       - name: Self-test the link checker
         run: python3 ci/check_links.py --self-test
+
+      - name: Self-test the site build
+        run: python3 ci/build_site.py --self-test
+
+      # Built before the link check, so that the check covers the site too.
+      - name: Build the site
+        run: python3 ci/build_site.py
 
       - name: Check local links and anchors
         run: python3 ci/check_links.py

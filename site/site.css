@@ -1,0 +1,24 @@
+/* Styles only the published site adds on top of docs/Embedded_Roadmap.html. */
+
+/* Diagrams break out of the 860px text column and use the full width of the page. */
+main { container-type: inline-size; }
+a.diagram { display: block; position: relative; left: 50%; width: min(1200px, 100cqw); transform: translateX(-50%); margin: 28px 0; cursor: zoom-in; }
+a.diagram img { width: 100%; height: auto; margin: 0; }
+a.diagram:hover img, a.diagram:focus-visible img { border-color: #2563eb; }
+
+nav a.repo-link { margin-bottom: 14px; background: #1f2937; color: #fff; font-weight: 600; text-align: center; }
+nav a.repo-link:hover { background: #2563eb; }
+
+dialog.viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(15, 23, 42, .92); overflow: auto; }
+dialog.viewer[open] { display: grid; }
+dialog.viewer img { max-width: 96vw; max-height: 94dvh; width: 1440px; object-fit: contain; margin: auto; border: 0; background: #fff; cursor: zoom-out; }
+dialog.viewer button { position: fixed; top: 12px; right: 16px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: #1f2937; font-size: 22px; line-height: 1; cursor: pointer; }
+
+/* On a phone a wide diagram stays readable: it opens larger than the screen and scrolls sideways. */
+@media (max-width: 900px) {
+  dialog.viewer img { width: 1000px; max-width: none; max-height: none; }
+}
+
+@media print {
+  a.diagram { left: 0; width: 100%; transform: none; }
+}

@@ -51,7 +51,7 @@ code span.al { color: #ef2929; } /* Alert */
 </div><p>Довідник для тих, хто переходить з iOS-розробки до embedded: C, робота коду із залізом, інтерфейси, базова електроніка та пошук несправностей.</p>
 <p>Кожна тема пояснена через знайоме iOS-розробнику: Swift, Objective-C, UIKit, GCD.
 Де доречно, є аналогії з асемблером x86 і MS-DOS.</p>
-<p>Усі розділи також зібрані в одну <a href="#README">HTML-сторінку для браузера</a> — зручно читати офлайн.
+<p>Усі розділи зібрані на <a href="https://dsprogramming.github.io/embedded-roadmap/">одній сторінці сайту</a>, а для читання офлайн є та сама <a href="Embedded_Roadmap.html">HTML-сторінка</a> у репозиторії.
 Джерело істини — Markdown-розділи.</p>
 <blockquote class="callout callout-tip"><p><strong>🌱 Живий посібник.</strong> Розділи уточнюються, отримують нові приклади, схеми й завдання; посібник не вважається завершеним.
 Що й де планується розширити — у <a href="ROADMAP.md">дорожній карті</a>. Щоб стежити за змінами, додай репозиторій у Watch або Star.</p></blockquote>
@@ -252,13 +252,17 @@ clang++ -std=c++17 -Wall -Wextra 01_raii.cpp -o demo &amp;&amp; ./demo
 │   ├── ROADMAP.md
 │   ├── Embedded_Roadmap.html
 │   └── images/                 29 схем
+├── site/                   стилі, скрипт і прев'ю сайту
 ├── code/
 │   ├── c/                  12 програм
 │   ├── cpp/                3 програми
 │   └── esp32/              7 проєктів для Wokwi
 ├── ci/
+│   ├── build_site.py       збірка сайту в _site/
 │   └── check_links.py      перевірка посилань і якорів
-└── .github/workflows/checks.yml
+└── .github/workflows/
+    ├── checks.yml          перевірки
+    └── site.yml            публікація сайту
 </code></pre>
 <hr>
 <h2 id="-перевірки">✅ Перевірки</h2>
@@ -267,6 +271,9 @@ clang++ -std=c++17 -Wall -Wextra 01_raii.cpp -o demo &amp;&amp; ./demo
 </code></pre>
 <p>Скрипт використовує лише стандартну бібліотеку Python.
 Той самий скрипт запускається в CI на кожен push і pull request — <a href="../.github/workflows/checks.yml">workflow</a>.</p>
+<p>Сайт збирається з HTML-версії в папку <code>_site/</code> і публікується на GitHub Pages після змін у <code>main</code> — <a href="../.github/workflows/site.yml">workflow</a>:</p>
+<pre><code class="language-bash">python3 ci/build_site.py
+</code></pre>
 <hr>
 <h2 id="-повязані-проєкти">🔗 Пов&#39;язані проєкти</h2>
 <p>Інші відкриті проєкти автора:</p>

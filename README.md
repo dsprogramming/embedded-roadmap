@@ -13,6 +13,12 @@
 [![Status](https://img.shields.io/badge/status-work%20in%20progress-F59E0B)](docs/ROADMAP.md)
 [![License](https://img.shields.io/badge/license-noncommercial-black)](LICENSE)
 
+## [🌐 Відкрити посібник як сайт](https://dsprogramming.github.io/embedded-roadmap/)
+
+**Усі розділи й великі схеми на одній сторінці — зручно читати з комп'ютера й телефона.**
+
+[![Сайт Embedded Roadmap: меню розділів ліворуч і велика схема пам'яті](site/preview.png)](https://dsprogramming.github.io/embedded-roadmap/)
+
 </div>
 
 Довідник для тих, хто переходить з iOS-розробки до embedded: C, робота коду із залізом, інтерфейси, базова електроніка та пошук несправностей.
@@ -20,7 +26,7 @@
 Кожна тема пояснена через знайоме iOS-розробнику: Swift, Objective-C, UIKit, GCD.
 Де доречно, є аналогії з асемблером x86 і MS-DOS.
 
-Усі розділи також зібрані в одну [HTML-сторінку для браузера](docs/Embedded_Roadmap.html) — зручно читати офлайн.
+Усі розділи зібрані на [одній сторінці сайту](https://dsprogramming.github.io/embedded-roadmap/), а для читання офлайн є та сама [HTML-сторінка](docs/Embedded_Roadmap.html) у репозиторії.
 Джерело істини — Markdown-розділи.
 
 > [!TIP]
@@ -158,13 +164,17 @@ embedded-roadmap/
 │   ├── ROADMAP.md
 │   ├── Embedded_Roadmap.html
 │   └── images/                 29 схем
+├── site/                   стилі, скрипт і прев'ю сайту
 ├── code/
 │   ├── c/                  12 програм
 │   ├── cpp/                3 програми
 │   └── esp32/              7 проєктів для Wokwi
 ├── ci/
+│   ├── build_site.py       збірка сайту в _site/
 │   └── check_links.py      перевірка посилань і якорів
-└── .github/workflows/checks.yml
+└── .github/workflows/
+    ├── checks.yml          перевірки
+    └── site.yml            публікація сайту
 ```
 
 ---
@@ -179,6 +189,12 @@ python3 ci/check_links.py
 
 Скрипт використовує лише стандартну бібліотеку Python.
 Той самий скрипт запускається в CI на кожен push і pull request — [workflow](.github/workflows/checks.yml).
+
+Сайт збирається з HTML-версії в папку `_site/` і публікується на GitHub Pages після змін у `main` — [workflow](.github/workflows/site.yml):
+
+```bash
+python3 ci/build_site.py
+```
 
 ---
 
