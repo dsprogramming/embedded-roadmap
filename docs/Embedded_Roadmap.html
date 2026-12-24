@@ -75,38 +75,19 @@ pre code .il { color: #0000CF } /* Literal.Number.Integer.Long */
 <div align="center">
 <h1 id="-embedded-roadmap">🧭 Embedded Roadmap</h1>
 <h3 id="cc-embedded-для-ios-розробника-память-залізо-інтерфейси-й-пошук-несправностей--з-прикладами-схемами-та-практикою-в-симуляторі">C/C++ embedded для iOS-розробника: пам'ять, залізо, інтерфейси й пошук несправностей — з прикладами, схемами та практикою в симуляторі</h3>
-<p><a href="https://github.com/dsprogramming/embedded-roadmap/actions/workflows/checks.yml"><img src="https://github.com/dsprogramming/embedded-roadmap/actions/workflows/checks.yml/badge.svg" alt="Checks" /></a>
-<a href="#README"><img src="https://img.shields.io/badge/language-%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%B0-FFD500?labelColor=0057B7" alt="Language" /></a>
-<a href="#-розділи"><img src="https://img.shields.io/badge/chapters-10-1575F9" alt="Chapters" /></a>
+<p><a href="#-розділи"><img src="https://img.shields.io/badge/chapters-10-1575F9" alt="Chapters" /></a>
 <a href="images/"><img src="https://img.shields.io/badge/diagrams-29-7B5EA7" alt="Diagrams" /></a>
 <a href="../code/"><img src="https://img.shields.io/badge/examples-22-2EA44F" alt="Examples" /></a>
 <a href="#09-questions"><img src="https://img.shields.io/badge/self--check-40%20questions-orange" alt="Self-check" /></a>
-<a href="ROADMAP.md"><img src="https://img.shields.io/badge/status-work%20in%20progress-F59E0B" alt="Status" /></a>
-<a href="../LICENSE"><img src="https://img.shields.io/badge/license-noncommercial-black" alt="License" /></a></p>
+<a href="ROADMAP.md"><img src="https://img.shields.io/badge/status-work%20in%20progress-F59E0B" alt="Status" /></a> <a href="../LICENSE"><img src="https://img.shields.io/badge/license-noncommercial-black" alt="License" /></a></p>
 </div>
 <p>Довідник для тих, хто переходить з iOS-розробки до embedded: C, робота коду із залізом, інтерфейси, базова електроніка та пошук несправностей.</p>
 <p>Кожна тема пояснена через знайоме iOS-розробнику: Swift, Objective-C, UIKit, GCD.
 Де доречно, є аналогії з асемблером x86 і MS-DOS.</p>
-<p>Усі розділи зібрані на <a href="https://dsprogramming.github.io/embedded-roadmap/">одній сторінці сайту</a>, а для читання офлайн є та сама <a href="Embedded_Roadmap.html">HTML-сторінка</a> у репозиторії.
-Джерело істини — Markdown-розділи.</p>
 <blockquote class="callout callout-tip">
 <p><strong>🌱 Живий посібник.</strong> Розділи уточнюються, отримують нові приклади, схеми й завдання; посібник не вважається завершеним.
 Що й де планується розширити — у <a href="ROADMAP.md">дорожній карті</a>. Щоб стежити за змінами, додай репозиторій у Watch або Star.</p>
 </blockquote>
-<hr />
-<h2 id="-зміст">📑 Зміст</h2>
-<ul>
-<li><a href="#-що-це-і-чим-це-не-є">⚠️ Що це і чим це не є</a></li>
-<li><a href="#-що-всередині">📚 Що всередині</a></li>
-<li><a href="#-розділи">📖 Розділи</a></li>
-<li><a href="#-з-чого-почати">🚦 З чого почати</a></li>
-<li><a href="#-як-працювати-з-прикладами">🧪 Як працювати з прикладами</a></li>
-<li><a href="#-статус-і-план">🗺️ Статус і план</a></li>
-<li><a href="#-структура">🗂️ Структура</a></li>
-<li><a href="#-перевірки">✅ Перевірки</a></li>
-<li><a href="#-повязані-проєкти">🔗 Пов'язані проєкти</a></li>
-<li><a href="#-ліцензія">📄 Ліцензія</a></li>
-</ul>
 <hr />
 <h2 id="-що-це-і-чим-це-не-є">⚠️ Що це і чим це не є</h2>
 <p><strong>Це загальний навчальний довідник</strong> для розробників, які вже знають Swift або Objective-C і хочуть зрозуміти, як код працює із залізом.
@@ -248,7 +229,7 @@ pre code .il { color: #0000CF } /* Literal.Number.Integer.Long */
 <li><strong>Якщо ти iOS-розробник і хочеш пройти шлях від основ:</strong> <a href="#01-memory-pointers">пам'ять і вказівники</a>, <a href="#02-bits-registers">біти й регістри</a>, <a href="#03-microcontroller">мікроконтролер зсередини</a>, <a href="#04-practice-esp32">практика на ESP32</a>. Далі — інтерфейси, електроніка й C++.</li>
 <li><strong>Якщо ти вже знаєш C:</strong> почни з <a href="#03-microcontroller">мікроконтролера</a>, <a href="#05-interfaces">інтерфейсів</a> та <a href="#06-electronics">електроніки</a>, а потім перевір себе на <a href="#09-questions">40 запитаннях</a>.</li>
 <li><strong>Якщо тебе цікавить практика:</strong> відкривай <a href="#04-practice-esp32">ESP32 у браузері</a> і проходь проєкти по одному.</li>
-<li><strong>Якщо хочеш освіжити окрему тему:</strong> <a href="#-зміст">зміст</a> і <a href="#glossary">словник</a> допоможуть знайти потрібне.</li>
+<li><strong>Якщо хочеш освіжити окрему тему:</strong> <a href="#-розділи">список розділів</a> і <a href="#glossary">словник</a> допоможуть знайти потрібне.</li>
 </ul>
 <hr />
 <h2 id="-як-працювати-з-прикладами">🧪 Як працювати з прикладами</h2>
@@ -282,48 +263,6 @@ clang++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w">
 </ul>
 <p>Це напрямок розвитку, а не фіксований графік.
 Детально, з розподілом за розділами — у <a href="ROADMAP.md">ROADMAP.md</a>.</p>
-<hr />
-<h2 id="-структура">🗂️ Структура</h2>
-<pre><code class="language-text">embedded-roadmap/
-├── README.md
-├── LICENSE
-├── docs/
-│   ├── 01-memory-pointers.md ... 10-answers.md
-│   ├── glossary.md
-│   ├── ROADMAP.md
-│   ├── Embedded_Roadmap.html
-│   └── images/                 29 схем
-├── site/                   список розділів, стилі, скрипт і прев'ю сайту
-├── code/
-│   ├── c/                  12 програм
-│   ├── cpp/                3 програми
-│   └── esp32/              7 проєктів для Wokwi
-├── ci/
-│   ├── build_guide.py      Markdown-розділи → одна HTML-сторінка
-│   ├── build_site.py       збірка сайту в _site/
-│   ├── check_links.py      перевірка посилань і якорів
-│   └── requirements.txt    бібліотеки генератора
-└── .github/workflows/
-    ├── checks.yml          перевірки
-    └── site.yml            публікація сайту
-</code></pre>
-<hr />
-<h2 id="-перевірки">✅ Перевірки</h2>
-<p>Локальні посилання, якорі, зображення, файли прикладів і згенерована HTML-версія перевіряються одним скриптом:</p>
-<pre><code class="language-bash">python3<span class="w"> </span>ci/check_links.py
-</code></pre>
-<p>Скрипт використовує лише стандартну бібліотеку Python.
-Той самий скрипт запускається в CI на кожен push і pull request — <a href="../.github/workflows/checks.yml">workflow</a>.</p>
-<h3 id="як-оновлюється-сайт">Як оновлюється сайт</h3>
-<p>Після push у <code>main</code> сайт сам збирається з Markdown-розділів і публікується на GitHub Pages — <a href="../.github/workflows/site.yml">workflow</a>.
-Достатньо змінити потрібний <code>.md</code>.
-Новий розділ треба ще додати одним рядком у <a href="../site/guide.json"><code>site/guide.json</code></a>.</p>
-<p>Щоб оновити HTML-сторінку для читання офлайн і зібрати сайт локально в папку <code>_site/</code>:</p>
-<pre><code class="language-bash">python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
-.venv/bin/pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>ci/requirements.txt
-.venv/bin/python<span class="w"> </span>ci/build_guide.py
-.venv/bin/python<span class="w"> </span>ci/build_site.py
-</code></pre>
 <hr />
 <h2 id="-повязані-проєкти">🔗 Пов'язані проєкти</h2>
 <p>Інші відкриті проєкти автора:</p>

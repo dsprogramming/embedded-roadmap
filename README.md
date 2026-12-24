@@ -4,13 +4,13 @@
 
 ### C/C++ embedded для iOS-розробника: пам'ять, залізо, інтерфейси й пошук несправностей — з прикладами, схемами та практикою в симуляторі
 
-[![Checks](https://github.com/dsprogramming/embedded-roadmap/actions/workflows/checks.yml/badge.svg)](https://github.com/dsprogramming/embedded-roadmap/actions/workflows/checks.yml)
-[![Language](https://img.shields.io/badge/language-%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%B0-FFD500?labelColor=0057B7)](README.md)
 [![Chapters](https://img.shields.io/badge/chapters-10-1575F9)](#-розділи)
 [![Diagrams](https://img.shields.io/badge/diagrams-29-7B5EA7)](docs/images/)
 [![Examples](https://img.shields.io/badge/examples-22-2EA44F)](code/)
 [![Self-check](https://img.shields.io/badge/self--check-40%20questions-orange)](docs/09-questions.md)
-[![Status](https://img.shields.io/badge/status-work%20in%20progress-F59E0B)](docs/ROADMAP.md)
+[![Status](https://img.shields.io/badge/status-work%20in%20progress-F59E0B)](docs/ROADMAP.md) <!-- site:skip -->
+[![Checks](https://github.com/dsprogramming/embedded-roadmap/actions/workflows/checks.yml/badge.svg)](https://github.com/dsprogramming/embedded-roadmap/actions/workflows/checks.yml)
+[![Language](https://img.shields.io/badge/language-%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%B0-FFD500?labelColor=0057B7)](README.md) <!-- /site:skip -->
 [![License](https://img.shields.io/badge/license-noncommercial-black)](LICENSE)
 
 <!-- site:skip -->
@@ -28,8 +28,10 @@
 Кожна тема пояснена через знайоме iOS-розробнику: Swift, Objective-C, UIKit, GCD.
 Де доречно, є аналогії з асемблером x86 і MS-DOS.
 
+<!-- site:skip -->
 Усі розділи зібрані на [одній сторінці сайту](https://dsprogramming.github.io/embedded-roadmap/), а для читання офлайн є та сама [HTML-сторінка](docs/Embedded_Roadmap.html) у репозиторії.
 Джерело істини — Markdown-розділи.
+<!-- /site:skip -->
 
 > [!TIP]
 > **🌱 Живий посібник.** Розділи уточнюються, отримують нові приклади, схеми й завдання; посібник не вважається завершеним.
@@ -37,6 +39,7 @@
 
 ---
 
+<!-- site:skip -->
 ## 📑 Зміст
 
 - [⚠️ Що це і чим це не є](#-що-це-і-чим-це-не-є)
@@ -51,6 +54,7 @@
 - [📄 Ліцензія](#-ліцензія)
 
 ---
+<!-- /site:skip -->
 
 ## ⚠️ Що це і чим це не є
 
@@ -105,7 +109,7 @@
 - **Якщо ти iOS-розробник і хочеш пройти шлях від основ:** [пам'ять і вказівники](docs/01-memory-pointers.md), [біти й регістри](docs/02-bits-registers.md), [мікроконтролер зсередини](docs/03-microcontroller.md), [практика на ESP32](docs/04-practice-esp32.md). Далі — інтерфейси, електроніка й C++.
 - **Якщо ти вже знаєш C:** почни з [мікроконтролера](docs/03-microcontroller.md), [інтерфейсів](docs/05-interfaces.md) та [електроніки](docs/06-electronics.md), а потім перевір себе на [40 запитаннях](docs/09-questions.md).
 - **Якщо тебе цікавить практика:** відкривай [ESP32 у браузері](docs/04-practice-esp32.md) і проходь проєкти по одному.
-- **Якщо хочеш освіжити окрему тему:** [зміст](#-зміст) і [словник](docs/glossary.md) допоможуть знайти потрібне.
+- **Якщо хочеш освіжити окрему тему:** [список розділів](#-розділи) і [словник](docs/glossary.md) допоможуть знайти потрібне.
 
 ---
 
@@ -153,6 +157,7 @@ clang++ -std=c++17 -Wall -Wextra 01_raii.cpp -o demo && ./demo
 
 ---
 
+<!-- site:skip -->
 ## 🗂️ Структура
 
 ```text
@@ -209,6 +214,7 @@ python3 -m venv .venv
 ```
 
 ---
+<!-- /site:skip -->
 
 ## 🔗 Пов'язані проєкти
 
